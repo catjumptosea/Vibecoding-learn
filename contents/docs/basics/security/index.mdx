@@ -1,3 +1,255 @@
 ---
-title: AI编程中的安全
+title: "AI编程中的安全"
+description: "掌握安全铁律、环境变量、数据库权限、客户端缓存风险、API 额度与部署前检查。"
+keywords: ["安全", "敏感数据", "环境变量", "Supabase", "API额度"]
 ---
+
+<video controls preload="metadata" src={"https://cdn2.flowus.cn/oss/050b620d-8180-4d70-9206-c58993a45b17/compressed/%E5%AE%89%E5%85%A8%E7%AD%96%E7%95%A5%E5%AE%8C%E6%95%B4%E7%89%88.mp4?filename=%E5%AE%89%E5%85%A8%E7%AD%96%E7%95%A5%E5%AE%8C%E6%95%B4%E7%89%88.mp4&time=1762431300&token=6b11022e297c1768ffedb7adf88cfb919eff5f0a957796d59c7bdb712d6a6508&role=sharePaid"}></video>
+
+<Note title={"⚠️"} type="note">
+
+虽然我们用Cursor写代码，但是一定要掌握基本的一些安全常识。避免自己导致金钱和账单损失！例如数据库连接地址和密码该如何存放？AI平台的密钥应该如何保存在才安全？
+
+比如DeepSeek API。这些服务通常按调用次数或用量收费，需要使用你的 API 密钥访问。如果你的 API 密钥泄漏，任何人都可以盗用你的账号调用 API，可能在短短几个小时内产生数千甚至数万元的账单。
+
+</Note>
+
+## 前提概念
+
+### 1\. 安全铁律
+
+记住一条安全铁律： 所有的敏感数据都不能放在前端！都要写在后端，并且通过环境变量引入。
+
+前端包括：
+
+1. 网页前端代码
+
+1. 浏览器插件
+
+1. 小程序代码
+
+1. iOS或者浏览器插件
+
+### 2\. 什么是敏感数据？
+
+- ** API 密钥（API Keys）**
+
+- **例如**：OpenAI API Key、阿里云访问密钥、Dify和Coze的密钥。
+
+- **风险**：
+
+- 他人可能使用你的 API 密钥调用服务，产生高额账单。
+
+- 可能导致账户停用或服务被滥用。
+
+- **数据库连接信息**
+
+- **例如**：数据库 URL、用户名、密码（如 Supabase、PostgreSQL、MongoDB 等）。
+
+- **风险**：
+
+- 数据泄漏，用户隐私暴露。
+
+- 数据库可能被攻击者删除、篡改。
+
+- **支付相关信息**
+
+- **例如**：Stripe、支付宝、微信支付的密钥、商户密钥。
+
+- **风险**：
+
+- 攻击者可能利用支付密钥发起虚假支付请求，导致经济损失。
+
+- **云服务的凭证信息**
+
+- **例如**：AWS、腾讯云、阿里云的 Access Key 和 Secret Key。
+
+- **风险**：
+
+- 攻击者可能控制你的云服务器或资源，产生高额账单或盗取数据。
+
+### 3\. 如何保护这些敏感信息？
+
+你可以采取以下措施，确保敏感信息的安全：
+
+- 使用环境变量（.env 文件）保存敏感信息。
+
+- 在后端使用环境变量的数据
+
+- 确保环境变量文件列入.gitignore，避免上传到公共代码仓库。
+
+## 最佳实践
+
+### 1\. 使用环境变量
+
+#### 1.1 什么是环境变量
+
+简单来说，环境变量就是存储在你电脑或服务器上的一种特殊的变量，用来保存那些可能会经常变化、或者敏感的配置信息，比如：
+
+- API 密钥（例如调用 OpenAI 接口的密钥）
+
+- 数据库连接地址、密码
+
+- 网站地址、端口号
+
+- 不同环境（本地开发、线上部署）的配置信息
+
+#### 1.2 为什么使用环境变量？
+
+假设你在编程中直接把API 密钥或密码写在代码里，就像把银行卡密码直接贴在你家门口一样危险，任何人都能轻松看到。这是非常不安全的做法。
+
+而环境变量的好处就是：
+
+- **安全**：敏感数据（密码、API密钥）不会暴露在代码中。
+
+- **灵活**：不同的环境（开发环境、测试环境、生产环境）可以使用不同的变量值，而不用修改代码本身。
+
+- **方便**：修改配置时，直接改动环境变量即可，不用重新修改代码或程序逻辑。
+
+#### 举个简单的例子：
+
+比如你开发一个应用程序需要调用 OpenAI 接口，此时你会获得一个 API 密钥：
+
+- 不好的做法（在代码里直接写死）：
+
+```javascript
+const apiKey = 'sk-你的密钥123'; // 非常危险，谁都能看到！
+```
+
+- 好的做法（使用环境变量）：
+
+你先设置一个环境变量，比如叫做OPENAI_API_KEY：
+
+```bash
+OPENAI_API_KEY=sk-你的密钥123
+```
+
+然后，你在后端代码中这样使用：
+
+```javascript
+const apiKey = process.env.OPENAI_API_KEY; // 安全地引用环境变量
+```
+
+这样一来，你的代码里不再直接暴露敏感信息，安全性大大提高。
+
+#### 环境变量保存在哪里？
+
+通常环境变量会存储在一个特殊的文件中，比如.env或.env.local，这个文件一般不会上传到网络上的公共代码仓库中（比如 GitHub），从而保护你的敏感信息。你可以通过.gitignore文件，告诉 Git 不要上传这些敏感文件：
+
+```bash
+# .gitignore
+.env
+.env.local
+.env.*
+```
+
+<Note title={"💡"} type="note">
+
+小结一下：
+- 环境变量就是存放敏感或经常改变的配置信息的变量。
+
+- 环境变量可以保护敏感数据，避免暴露在代码中。
+
+- 推荐把环境变量放在单独的文件中，如`.env`或`.env.local`，并且不上传到 GitHub 等代码仓库。
+
+</Note>
+
+### 2\. Next.js 中安全存储环境变量
+
+Next.js 内置支持环境变量，推荐的做法如下：
+
+1. 在项目根目录创建`.env.local`文件（默认已在`.gitignore`中，不会上传到 GitHub）：
+
+```sql
+NEXT_PUBLIC_EXAMPLE=https://example.com/api
+SECRET_API_KEY=你的敏感API密钥
+```
+
+- `NEXT_PUBLIC_`开头的变量是公开的，前端可访问。
+
+- 不带`NEXT_PUBLIC_`的变量仅用于服务端，前端无法访问。
+
+1. 在 Next.js 应用中访问环境变量：
+
+```javascript
+// 前端页面中访问（仅限NEXT_PUBLIC_开头）
+const apiUrl = process.env.NEXT_PUBLIC_EXAMPLE;
+
+// API 路由或服务端组件中访问敏感变量
+const apiKey = process.env.SECRET_API_KEY;
+```
+
+1. 部署到 Vercel 等平台时，必须在平台控制台中配置相同名称的环境变量，确保服务端安全读取。
+
+### 3\. Supabase 数据库安全：别让人随便访问
+
+使用 Supabase 时，默认的表权限并非完全安全。你需要主动配置权限：
+
+- **开启 Row Level Security (RLS)**，确保每一行数据都有严格的访问控制。
+
+- **结合 Supabase Auth 用户身份认证**，数据仅对授权用户可见。
+
+例如：
+
+```sql
+-- 启用 RLS
+ALTER TABLE your_table ENABLE ROW LEVEL SECURITY;
+
+-- 仅允许认证用户访问自己的数据
+CREATE POLICY "User can access own data"
+ON your_table FOR SELECT USING (auth.uid() = user_id);
+```
+
+### 4\. 客户端缓存风险：小心你的浏览器
+
+- 不要在浏览器的 `localStorage` 中保存敏感数据（如 用户密码、用户完整隐私信息）。
+
+**❌ 错误示范**
+
+```sql
+localStorage.setItem('userPassword', 'my_secret_password');
+localStorage.setItem('accessToken', 'jwt_token_here');
+```
+
+**❌ 错误示范**
+
+```sql
+localStorage.setItem('userInfo', JSON.stringify({
+  fullName: '张三',
+  idCard: '310123199001011234',
+  phoneNumber: '13800138000',
+  bankAccount: '6222021234567890123',
+  homeAddress: '详细住址...'
+}));
+```
+
+**❌ 错误示范**
+
+```sql
+localStorage.setItem('paymentInfo', JSON.stringify({
+  cardNumber: '4111111111111111',
+  cvv: '123',
+  expiryDate: '12/25'
+}));
+```
+
+- 如果一定要存储临时数据，推荐使用 `sessionStorage` 或更安全的 HttpOnly Cookie。
+
+例如设置 HttpOnly Cookie：
+
+```javascript
+// Next.js API Route示例
+res.setHeader('Set-Cookie', 'token=your_token; HttpOnly; Secure; SameSite=Strict; Path=/');
+```
+
+### 5\. 设置API使用额度
+
+[openrouter.ai](<https://openrouter.ai/>)
+
+![security](/docs-assets/ffed702ffb70bdbe.png)
+
+### 附录：部署前安全检查清单
+
+部署前，务必核对以下检查项：
+
+检查项完成 ✓API 密钥没有写在代码中环境变量配置正确（本地+Vercel）GitHub 未上传敏感文件Supabase 已启用并配置 RLS已设置身份认证（Supabase Auth）客户端未存储敏感信息已设置 API 使用额度

@@ -1,3 +1,343 @@
 ---
-title: AI时代下的开发环境
+title: "AI时代下的开发环境"
+description: "认识 Node.js、Python 与 Git 在 AI 开发中的作用，并完成它们的安装与基础配置。"
+keywords: ["Node.js", "Python", "Git", "开发环境", "安装"]
 ---
+
+## Node.js
+
+![node install](/docs-assets/57b27dbcd7f2277a.png)
+
+### 什么是Node.js？
+
+Javascript这门语言是网页开发、小程序开发的必备语言。并且你甚至可以用它来开发App和后端。是新手入门AI应用最建议学习的语言。
+
+在AI应用开发中，我们需要Node.js来运行我们的代码，并通过npm（Node包管理器）安装各种AI相关的工具包。
+
+### 为什么AI开发需要安装Node.js？
+
+1. **运行环境**
+
+1. 运行我们的AI应用代码
+
+1. 支持前端和后端开发
+
+1. 处理与AI服务的通信
+
+1. **包管理**
+
+1. 通过npm安装AI相关的库
+
+1. 管理项目依赖
+
+1. 获取各种开发工具
+
+### 安装步骤
+
+#### Windows系统
+
+1. 访问Node.js官网 ([https://nodejs.org](<https://nodejs.org/>))
+
+1. 下载"LTS"版本（长期支持版，更稳定）
+
+1. 运行下载的安装程序
+
+1. 全程点击"下一步"使用默认设置即可
+
+1. 安装完成后，打开命令提示符（按Win+R，输入cmd）验证：
+
+```bash
+node --version
+npm --version
+```
+
+#### MacOS系统
+
+1. 访问Node.js官网 ([https://nodejs.org](<https://nodejs.org/>))
+
+1. 下载macOS版本的"LTS"安装包
+
+1. 双击打开并安装
+
+1. 打开终端（Terminal）验证安装：
+
+```bash
+node --version
+npm --version
+```
+
+### 验证安装
+
+完成安装后，打开终端或命令提示符，输入以下命令确认安装成功：
+
+1. 检查Node.js版本
+
+```bash
+node --version
+```
+
+1. 检查npm版本
+
+```bash
+npm --version
+```
+
+如果能看到版本号，说明安装成功了。
+
+### 简单测试
+
+你可以通过以下步骤测试Node.js是否正常工作：
+
+1. 打开终端或命令提示符
+
+1. 输入`node`进入Node.js环境
+
+1. 输入以下代码测试：
+
+```javascript
+console.log('Hello, AI Developer!')
+```
+
+1. 按Ctrl+C两次退出Node.js环境
+
+### 注意事项
+
+1. 安装时需要管理员权限
+
+1. 如果安装后命令无效，可能需要重启电脑
+
+1. 建议安装LTS（长期支持）版本，而不是最新版
+
+1. 如果之前安装过Node.js，建议先卸载旧版本
+
+完成以上步骤后，你就成功安装了Node.js，为接下来的AI应用开发做好了准备。Node.js将帮助我们运行代码，而npm则让我们能够使用丰富的AI开发工具包。
+
+## Python
+
+![python install](/docs-assets/762476fb6cd7762f.png)
+
+### 什么是 Python
+
+Python是一种可以让你快速工作的编程语言，就像我们日常交流用的语言（如中文、英文）一样，不过它是人和计算机交流的语言。以盖房子为例，编程语言是建筑工人和建筑图纸之间沟通的方式，Python 就是其中一种简单好用的沟通方式，让计算机能理解我们的指令并完成任务。
+
+### 为什么 AI 开发需要安装Python？
+
+1. **运行环境**
+
+1. 运行我们的AI应用代码
+
+1. 支持后端开发
+
+1. 处理与前端的通信
+
+1. **包管理**
+
+1. 通过pip安装应用的库
+
+1. 管理项目依赖
+
+1. 获取各种开发工具
+
+### 安装步骤
+
+#### Windows系统
+
+1. 访问 https://www.python.org/downloads/windows/
+
+1. 选择Stable Releases(稳定版)下面的安装包
+
+1. 下载完成后，双击安装包，按照提示进行安装。
+
+1. 在安装过程中，勾选 “Add Python to PATH” 选项，这将使 Python 可以在命令行中直接运行。
+
+1. 完成安装后，在 “Start” 菜单中搜索 “Python”，打开 Python Shell 进行测试。
+
+#### MacOS系统
+
+Tips：最新的Macos一般都自带Python，无需安装只需执行第5步查看即可
+
+1. 访问 https://www.python.org/downloads/macos/
+
+1. 选择Stable Releases(稳定版)下面的安装包
+
+1. 下载完成后，双击安装包，按照提示进行安装。
+
+1. 安装完成后，打开 “Terminal” 应用程序。
+
+1. 输入 `python3 --version`，确认是否安装成功，如果安装成功会显示 Python 的版本号。
+
+![python install](/docs-assets/af37ec6047d196c6.png)
+
+#### Linux 平台
+
+1. 大多数 Linux 发行版已经预装了 Python，但可能需要更新或升级到最新版本。
+
+1. 打开终端，输入以下命令更新系统软件列表：
+
+1. **基于 Red Hat 的系统（如 Fedora）** ：`sudo yum update`
+
+1. **基于 Debian 的系统（如 Ubuntu）** ：`sudo apt-get update`
+
+1. 输入以下命令安装 Python：
+
+1. **基于 Red Hat 的系统** ：`sudo yum install python3`
+
+1. **基于 Debian 的系统** ：`sudo apt-get install python3`
+
+1. 安装完成后，输入 `python3 --version`，确认是否安装成功。
+
+### 验证安装
+
+1. 打开终端或命令提示符窗口。
+
+1. 输入 `python --version` 或 `python3 --version`，检查 Python 是否安装成功并显示版本号。
+
+### 简单测试
+
+1. 打开终端或命令提示符窗口。
+
+1. 输入Python并敲回车
+
+1. 输入 `print("Hello, World!"``)`
+
+![python install](/docs-assets/4fc3fb11df951635.png)
+
+### 注意事项
+
+1. 上面提到过pip是Python的包管理，现在最新版都默认安装了不需要手动安装。
+
+  如何验证？
+
+  输入 pip3 --version
+
+  ![python install](/docs-assets/a89f1096393e8654.png)
+
+1. 建议安装稳定版(Stable Releases)
+
+完成以上步骤后，你就成功安装了Python，为接下来的AI应用开发做好了准备。Python将帮助我们运行代码，而pip则让我们能够使用丰富的AI开发工具包。
+
+## Git 安装与配置
+
+[1.3.3 Git入门：必学！AI编程的后悔药](</docs/basics/git>)
+
+![git install](/docs-assets/00332dd2dcfbc277.png)
+
+### 什么是Git？
+
+<Note title={"🔗"} type="note">
+
+git官网地址：https://git-scm.com/
+
+</Note>
+
+[Git](<https://git-scm.com/>)
+
+### 为什么在AI开发中Git尤其重要？
+
+1. **实验保护**
+
+1. AI可能生成多个版本的解决方案
+
+1. 通过分支功能安全地测试不同方案
+
+1. 随时可以回退到稳定版本
+
+1. **变更追踪**
+
+1. 清晰记录AI修改的内容
+
+1. 方便对比前后代码的差异
+
+1. 帮助理解AI的改动逻辑
+
+### 检查自己的电脑是否有安装git
+
+先检查自己的电脑是否默认有git，打开自己的Terminal，输入以下命令
+
+```json
+git --version
+```
+
+如果有像我下图一样打印出东西，那么就说明你电脑中有git，可以不用安装了
+
+![git install](/docs-assets/63e23715acb8b210.png)
+
+如果没有git，需要按照下面的操作流程安装git。
+
+### 安装步骤
+
+#### Windows系统
+
+1. 访问Git官网 ([https://git-scm.com](<https://git-scm.com/>))
+
+1. 下载Windows版本的安装程序
+
+1. 运行安装程序，使用默认选项即可
+
+1. 安装完成后，打开命令提示符验证：
+
+```bash
+git --version
+```
+
+#### MacOS系统
+
+1. **方式1： 使用包管理器Homebrew安装（推荐****）：**
+
+```bash
+brew install git
+```
+
+<Note title={"💡"} type="warning">
+
+什么是brew?
+Homebrew是Mac和Linux系统上最流行的软件包管理工具之一，可以方便的帮助你安装程序。
+
+你可以在Terminal中输入brew --version来检查电脑中是否有brew。
+JSON复制xxxxxxxxxx1 1brew --version
+如果没有打印出版本号，请到https://brew.sh/zh-cn/中进行安装，只需要输入首页上的那一行命令就可以安装成功。如果因为网络问题无法下载，可尝试使用下面的安装包安装brew：Homebrew-4.4.20.pkg106.8MB
+
+</Note>
+
+1. **方式2：通过命令行工具自动安装：**
+
+```bash
+xcode-select --install
+```
+
+### 验证安装
+
+完成安装后，可以通过以下命令验证：
+
+```bash
+git --version
+```
+
+### 基础配置
+
+安装完成后，需要进行一些基本配置：
+
+```bash
+git config --global user.name "你的名字"
+git config --global user.email "你的邮箱"
+```
+
+### 使用建议
+
+<Note title={"💡"} type="note">
+
+确保Git安装成功后，建议前往 1.3.3 Git入门：必学！AI编程的后悔药 学习再实践
+
+</Note>
+
+### 注意事项
+
+1. 每次让AI修改重要代码前，确保当前代码已提交
+
+1. 给每个AI改动添加清晰的提交信息，方便追踪
+
+1. 重要的实验性改动建议创建新分支
+
+1. 定期推送到远程仓库保证代码安全
+
+通过以上配置和使用建议，你就可以安全地进行AI辅助开发，让Git成为你的保护伞，无需担心AI改动带来的风险。记住，好的版本控制习惯能让你的AI开发之旅更加顺畅。

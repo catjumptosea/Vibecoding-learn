@@ -1,0 +1,142 @@
+---
+title: "Cursor 可视化操作 Git"
+description: "在 Cursor 中完成仓库初始化、提交、推送、分支管理与版本回退。"
+keywords: ["Git", "Cursor", "可视化操作", "分支", "回退"]
+---
+
+<video controls preload="metadata" src={"https://cdn2.flowus.cn/oss/f61f9c3f-fa95-4677-b8e3-608555ad9c25/compressed/chapter2.1-gitui-1.mp4?filename=chapter2.1-gitui-1.mp4&time=1762431300&token=6b8d7121033a7abe6e0bfe37d78a85e19eb36beae561cb82f4d7d53bb169c1d4&role=sharePaid"}></video>
+
+## 1\. 创建和获取仓库
+
+### 1.1 初始化本地仓库
+
+![git cursor](/docs-assets/8eb64a2b1b7463ec.png)
+
+点击「初始化项目」，就可以创建一个git存储库。这样你的整个项目就拥有了版本管理的能力。
+
+### 1.2 初始化远程仓库
+
+如果你是从github远程获取，那么可以有两个选择：直接Download ZIP，然后初始化仓库复制SSH的仓库源，然后再Cursor中点击「Clone Repo」去复制仓库
+
+![git cursor](/docs-assets/7515a6ec60cc79ec.png)
+
+![git cursor](/docs-assets/31dbeff365c6e606.png)
+
+## 2\. 日常工作流程
+
+### 2.1 查看当前状态
+
+在左侧的【更改】，你可以查看当前这个仓库的所有文件修改。
+
+![git cursor](/docs-assets/a9213f5711e6494e.png)
+
+### 2.2 添加暂存区
+
+- 在【更改】下面点击 \+ 号，会把当前的更改放到暂存区
+
+![git cursor](/docs-assets/37d12fbec58f4005.png)
+
+- 点击后，这些代码就会变为【暂存的更改】
+
+![git cursor](/docs-assets/45f777e49387bf0c.png)
+
+### 2.3 提交更改
+
+之后你可以输入本次提交的信息，然后点击提交。
+
+![git cursor](/docs-assets/5640e53777de76c4.png)
+
+## 3\. 上传到远程
+
+<Note title={"⚠️"} type="danger">
+
+在第一次使用github，需要设置公钥，这部分忘记录制了。大家看一下这个视频，讲得很清楚！
+
+</Note>
+
+### 3.1 在Github新建远程仓库
+
+如果你这个项目没有新建远程仓库，那么你需要新建一个远程仓库，并且复制这个地址。
+
+![git cursor](/docs-assets/a7cc4599f3d2ce1a.png)
+
+### 3.2 添加远程并地址
+
+点击【远程】-【添加远程存储库】，输入你刚才复制的url和仓库的名称。
+
+![git cursor](/docs-assets/ce1254feb4d32411.png)
+
+### 3.3 推送到远程
+
+接下来你可以点击推送，推送到远程。
+
+![git cursor](/docs-assets/098b97da516eaa60.png)
+
+这样我相信你就能够看到远程的仓库。
+
+<Note title={"💁‍♂️"} type="note">
+
+如果你是第一次推送，遇到问题，需要配置下名字和邮箱！
+git config --global user.name "你的名字"git config --global user.email "你的邮箱"
+
+</Note>
+
+![git cursor](/docs-assets/6083e0d99f2fd4c8.png)
+
+## 4\. 分支管理
+
+<Note title={"👨‍🏫"} type="note">
+
+为什么要有分支？
+想象这么一个场景，如果你的项目上线了。你现在正在开发新的功能，开发到一半的时候，发现线上有一个非常紧急的bug需要处理。那这个时候你就要在当前开发到一半的分支的基础上去处理这个bug。
+
+那问题来了，如果说你处理完这个bug，然后把这个项目推送上线的话，那你同时也把你这开发到一半的功能推送上线给用户了。
+
+那应该怎么解决这个问题呢？这个就需要分支来解决！
+
+</Note>
+
+### 4.1 创建分支
+
+点击【分支】-【创建分支】，你就可以创建你的分支名字
+
+![git cursor](/docs-assets/8c970c51233d5406.png)
+
+### 4.2 切换分支
+
+点击最下面的分支名，可以切换分支。
+
+![git cursor](/docs-assets/16bf2fc45f9315f5.png)
+
+### 4.3 合并分支
+
+点击【分支】- 【合并分支】，然后推送上线。
+
+![git cursor](/docs-assets/79267833a036de62.png)
+
+## 5\. 退回某个版本
+
+<video controls preload="metadata" src={"https://cdn2.flowus.cn/oss/0cb1e12d-356f-407b-ad48-fca889375498/compressed/chapter2.2-%E5%9B%9E%E9%80%80%E7%89%88%E6%9C%AC-1.mp4?filename=chapter2.2-%E5%9B%9E%E9%80%80%E7%89%88%E6%9C%AC-1.mp4&time=1762431300&token=e4993f79523a9fd97cff256c4a91a8072c607f88346dcd531dafe67815aa731c&role=sharePaid"}></video>
+
+如果想使用ui去退回个版本，那么需要下载插件GitLens。
+
+![git cursor](/docs-assets/15de9cd72f42e226.png)
+
+下载完成后，点Open in Commit Graph
+
+![git cursor](/docs-assets/aa8b48de23ac90a9.png)
+
+点击对应的一次提交Commit，然后点击Rest Current Branch to Commit。你就可以退回到某次的提交，就完成了本地的版本的切换工作
+
+![git cursor](/docs-assets/11c76ef4cbd83d15.png)
+
+但是如果你还想同步远程的更改，那么需要在终端输入git push --force，这样就能覆盖掉远程的版本，完成远程版本的回退工作。
+
+![git cursor](/docs-assets/0d2c4ee31a4921d6.png)
+
+<Note title={"⚠️"} type="danger">
+
+注意
+这是一个危险操作，会将中间的所有提交都给干没了，请明确的知道你在做什么。
+
+</Note>

@@ -1,3 +1,148 @@
 ---
-title: 框架基础与项目创建
+title: "框架基础与项目创建"
+description: "认识框架、Next.js 与 React 的关系，并完成第一个 Next.js 项目创建。"
+keywords: ["Next.js", "React", "框架", "JSX", "项目创建"]
 ---
+
+<video controls preload="metadata" src={"https://cdn2.flowus.cn/oss/174e4d36-1746-4b91-af7a-79b4ca311e25/compressed/chapter1-1.mp4?filename=chapter1-1.mp4&time=1762430400&token=2c39f1657deffcc547e8ed63b4ab1d9f7b60a2934eefdf7cc6bacd38ecce64f0&role=sharePaid"}></video>
+
+## 1\. 什么是框架?
+
+![nextjs framework](/docs-assets/1db9716bcb2fda76.png)
+
+在软件开发中，框架就像是一套预先设计好的建筑蓝图和工具箱。它提供了一套结构化的代码和功能集合，让开发者不必从零开始构建每个部分。
+
+框架的主要优势包括：
+
+- **提高开发效率**：常见功能已经实现，无需重复编写
+
+- **遵循最佳实践**：由专业团队设计，包含行业最佳实践
+
+- **标准化结构**：提供统一的项目组织方式，便于团队协作
+
+- **减少出错可能**：许多常见问题已有解决方案
+
+<Note title={"💡"} type="note">
+
+对于不熟悉编程的开发者来说，框架就像是有详细说明书的乐高套装，而不是一堆需要自己想办法组装的散块。这套说明书，也是AI编程极好的上下文，所以现在开发项目一定要使用框架。
+
+</Note>
+
+## 2\. 为什么选择Next.js？
+
+### 选择Next.js的理由
+
+![nextjs framework](/docs-assets/694d92f1a0db8b09.png)
+
+[Next.js](<https://nextjs.org/>)
+
+- **开箱即用的完整功能**：路由系统、构建优化、图像处理等都已集成
+
+- **多种渲染方式**：支持服务器渲染(SSR)、静态站点生成(SSG)和客户端渲染
+
+- **简化的数据获取**：提供简洁的数据加载方式
+
+- **内置API支持**：可在同一项目中构建前端和后端
+
+- **良好的开发体验**：快速刷新、明确的错误提示
+
+- **强大的生态系统**：大量的社区组件和插件
+
+对于使用AI工具的新手来说，Next.js提供了清晰的项目结构和约定，这让AI工具更容易理解你的项目，并生成适合的代码。
+
+### 生态超强
+
+![nextjs framework](/docs-assets/ff6a9698f9dc2511.png)
+
+Next.js拥有丰富的生态系统，这些工具和库可以大大简化开发过程，特别是对于使用AI辅助开发的新手。这边我列举几个常用的:
+
+#### UI和组件
+
+- [shadcn/ui](<https://ui.shadcn.com/>)：高度可定制的组件集合，不是传统组件库，而是可以直接复制到项目中的代码
+
+- [Tailwind CSS](<https://tailwindcss.com/>)：Next.js默认支持的实用优先CSS框架，可快速构建现代界面
+
+- [Radix UI](<https://www.radix-ui.com/>)：无样式、可访问性优先的组件原语，与Next.js配合得很好
+
+#### 开发工具和核心扩展
+
+- [Vercel](<https://vercel.com/>)：Next.js的创建者开发的部署平台，为Next.js项目优化
+
+- [NextAuth.js](<https://next-auth.js.org/>)：专为Next.js设计的身份验证解决方案
+
+- [SWR](<https://swr.vercel.app/zh-CN>)：由Vercel团队开发的数据获取库，完美配合Next.js使用
+
+#### 常用启动模板
+
+- [create-t3-app](<https://create.t3.gg/>)：包含TypeScript、Tailwind、Prisma等工具的现代Next.js启动模板
+
+- [next-enterprise](<https://next-enterprise.vercel.app/>)：企业级Next.js启动器，包含常用配置和最佳实践
+
+这些工具和库构成了Next.js开发的核心生态系统，使用Cursor等AI工具时，你可以轻松地要求AI帮你集成这些工具，而不需要深入了解它们的工作原理。
+
+## 3\. Next.js与React的关系
+
+### React是什么？
+
+![nextjs framework](/docs-assets/327bc723deed571e.png)
+
+要理解Next.js，首先需要简单了解React：
+
+<Note title={"💡"} type="note">
+
+React 是一个用于构建用户界面的JavaScript库。它的核心理念是将界面拆分为可重用的组件，每个组件管理自己的状态和渲染逻辑。React让开发者能够用声明式的方式描述界面，但它主要关注的是UI层面。
+
+</Note>
+
+<Note title={"💡"} type="note">
+
+Next.js 则是建立在React基础上的框架，它扩展了React的能力：
+- React提供了组件系统和状态管理
+
+- Next.js添加了路由、渲染优化、构建工具等
+
+- Next.js简化了许多React应用中需要单独配置的事项
+
+</Note>
+
+这种关系类似于：React是引擎，而Next.js是一辆配备了引擎、车身、轮子和方向盘的完整汽车。
+
+### .jsx是什么？
+
+在Next.js项目中，你会看到许多.jsx或.tsx文件。这些是React使用的特殊文件格式：
+
+- **JSX (JavaScript XML)** 允许在JavaScript中编写类似HTML的代码
+
+- **TSX** 是TypeScript版本的JSX，增加了类型检查功能
+
+<Note title={"💡"} type="success">
+
+即使你不熟悉jsx的具体语法也没关系，使用Cursor等AI工具时，你只需描述你想要的功能，AI会为你生成正确格式的代码。
+
+</Note>
+
+## 4\. 项目安装与设置
+
+#### 准备工作
+
+<Note title={"💡"} type="success">
+
+在开始之前，确保你已安装：Node.js（1.2.2 安装 Node.js）
+
+</Note>
+
+#### 基本的安装命令
+
+```text
+npx create-next-app@latest
+```
+
+### 运行本地服务
+
+在项目目录中，运行以下命令启动开发服务器：
+
+```text
+npm run dev
+```
+
+这将启动本地开发服务器，通常在 http://localhost:3000。打开浏览器访问这个地址，你将看到Next.js的欢迎页面。

@@ -1,0 +1,186 @@
+---
+title: "AI 编程核心：Chat"
+description: "掌握 Cursor Chat 的模式、模型、上下文引用、检查点与 Tools 使用方法。"
+keywords: ["Cursor", "Chat", "Agent", "Tools", "上下文"]
+---
+
+<video controls preload="metadata" src={"https://cdn2.flowus.cn/oss/a125e1a6-aff0-4ff9-90d0-70695bafefd8/cursor-chapter3.mp4?filename=cursor-chapter3.mp4&time=1762430400&token=84635166593a9fc10ecd022d617ec4652a3593642327c6f0222fbf2ae2b79089&role=sharePaid"}></video>
+
+## 聊天概述
+
+### 1\. 模式mode
+
+<Note title={"💡"} type="note">
+
+你可以在这里选择不同的模式，我们最常用的是Agent的模式和Ask模式，Manual的模式不建议我们新手使用。
+
+</Note>
+
+![cursor chat](/docs-assets/b91f03cf4adf64c1.png)
+
+### 2\. 选择模型
+
+<Note title={"💡"} type="note">
+
+点击模型选择处，你可以选择不同的模型，那我这边建议你使用Claude-3.7-sonnet的模式，它的代码能力是最强的，如果说你的项目需求比较复杂。那么可以打开Thinking模式。代价就是时间会变得很久，而且消耗的请求数也会变多。
+
+如果你是把Cursor当成文档写作工具用，那可以尝试使用其他的模型，比方说o1。
+
+</Note>
+
+![cursor chat](/docs-assets/164a1d17ae6b5bb7.png)
+
+### 3\. 新增聊天对话Tab
+
+<Note title={"💡"} type="note">
+
+可以通过点击+号。去新开启或者增加聊天对话框
+
+</Note>
+
+![cursor chat](/docs-assets/0e02064682baf632.png)
+
+### 4\. 查看聊天历史
+
+<Note title={"💡"} type="note">
+
+你可以点击这个按钮，然后去切换到之前的聊天窗口当中。
+
+</Note>
+
+![cursor chat](/docs-assets/0393819a74095352.png)
+
+### 5\. 回退历史
+
+<Note title={"💡"} type="note">
+
+Cursor当中有个检查点的概念，你如果点击【Restore checkpoint】，就能够对修改进行回退.
+
+</Note>
+
+![cursor chat](/docs-assets/69e84352eb35f476.png)
+
+## 理解什么是Tools?
+
+[Tools](<https://docs.cursor.com/chat/tools>)
+
+比如下面Cursor帮你编写代码的时候，所操作的所有内容都是调用一个一个的tools：
+
+搜索工具：
+
+- **Codebase（代码库搜索）**：在已索引的代码库中执行语义搜索，理解代码的含义而非仅匹配关键词。
+
+- **Web（网络搜索）**：生成搜索查询并执行网络搜索，获取最新的编程信息、文档或解决方案。
+
+- **Grep（精确搜索）**：在文件中搜索精确的关键字或模式，类似于命令行中的grep功能。
+
+- **List Directory（目录列表）**：列出目录中的文件而不读取其内容，帮助AI了解项目结构。
+
+- **Search Files（文件搜索）**：使用模糊匹配按名称快速查找文件，当你记不清确切文件名时特别有用。
+
+- **Read File（读取文件）**：读取文件内容，在最大模式下最多750行，其他模式下最多250行。
+
+- **Fetch Rules（获取规则）**：根据规则类型和描述检索特定规则，如代码风格规则或项目标准。
+
+编辑工具：
+
+- Edit &amp; Reapply（编辑与重新应用）：应用或重新应用对文件的更改，可以进行代码修复、重构或新功能实现。
+
+- **Delete File（删除文件）**：允许AI删除文件（可以在设置中禁用此功能以增加安全性）。
+
+运行工具
+
+- **Terminal（终端）**：执行终端命令，使用VS Code的终端配置文件。AI会选择第一个兼容的配置文件，可能与你的默认shell不同。
+
+- **MCP（Model Context Protocol）**：切换所有可用的MCP服务器，这将遵循自动运行选项的设置。MCP提升了AI理解代码上下文的能力。
+
+## Agent模式
+
+![cursor chat](/docs-assets/44c8675ba7508c43.png)
+
+[工具](<https://docs.cursor.com/chat/tools>)
+
+### 1\. 技巧1：@文件和文件夹
+
+<Note title={"💡"} type="note">
+
+@文件和文件夹，能够给Cursor明确指定你想要修改的上下文，减少工具调用次数
+
+</Note>
+
+![cursor chat](/docs-assets/7c3cd48f68d89079.png)
+
+### 2\. 技巧2：@指定文档
+
+<Note title={"💡"} type="note">
+
+@文档，能给AI提供更准确的第三方上下文，这样能够给Cursor补充一些他不知道、不熟悉的知识
+
+</Note>
+
+![cursor chat](/docs-assets/0968525eed32edf6.png)
+
+### 3\. 技巧3：@指定的规则
+
+<Note title={"💡"} type="note">
+
+@指定的规则，可以在一些需要有明确规则的动作的时候，给Cursor以强约束。
+例如你有一个必须得封装组件引入页面的约束，那么这个时候可以通过@指定的Cursor Rules的方式，来给Cursor强约束。这样Cursor就不会把所有的代码写在一个页面了。
+
+</Note>
+
+![cursor chat](/docs-assets/2303db8170786147.png)
+
+### 4\. 技巧4：给到图片生成前端
+
+<Note title={"💡"} type="note">
+
+在Cursor中可以复制粘贴或者上传图片来让AI帮你生成前端的代码，采用Cladue3.7的模型，生成的效果非常好。
+
+</Note>
+
+![cursor chat](/docs-assets/83995a641554c032.png)
+
+### 5\. 技巧5：粘贴之前的聊天历史
+
+<Note title={"💡"} type="note">
+
+如果你新打开了一个聊天对话框，就想获取之前聊天对话的一些历史给到当前的对话框，那么可以使用Past Chats的方式，给到AI上下文。
+
+</Note>
+
+![cursor chat](/docs-assets/fbce33bb6f505bfc.png)
+
+## Ask模式
+
+![cursor chat](/docs-assets/5adff447609cff83.png)
+
+[搜索工具](<https://docs.cursor.com/chat/tools#search>)
+
+### 1\. 技巧1: 用Ask来学习
+
+<Note title={"💡"} type="note">
+
+你可以通过Ask模式来学习，例如你新安装了一个模板之后，可以直接@package.json和README.md和这两个文件，然后来让他告诉你项目如何启动，有什么技术栈？
+
+</Note>
+
+![cursor chat](/docs-assets/5990a1d74160faef.png)
+
+<Note title={"💡"} type="note">
+
+你有不懂的地方也可以通过Ask模式直接复制粘贴对应的代码，然后让它告诉你！如果你想学习相关的代码，那完全可以有一个随叫随到的老师。
+
+</Note>
+
+![cursor chat](/docs-assets/dfad37abeaef845f.png)
+
+### 2\. 技巧2：应用代码
+
+<Note title={"💡"} type="note">
+
+你如果有想修改或者生成的代码，通常我们是使用agent的模式，但是你也可以使用ask模式。然后点击Apply，Cursor就可以帮你自动的修改代码了。
+
+</Note>
+
+![cursor chat](/docs-assets/030248813ea78474.png)

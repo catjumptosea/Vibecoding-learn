@@ -1,3 +1,405 @@
 ---
-title: Next.js后端能力
+title: "Next.js后端能力"
+description: "把 Next.js 当作全栈框架，学习 Route Handlers、数据获取与常见后端场景。"
+keywords: ["Next.js", "全栈", "Route Handlers", "数据获取", "REST API"]
 ---
+
+<video controls preload="metadata" src={"https://cdn2.flowus.cn/oss/8438ded2-a3c1-4445-a312-b8d222e21482/compressed/chapter4-1.mp4?filename=chapter4-1.mp4&time=1762431300&token=a1834e597c1ca39b6664513572a895bed2cacc2ee1cacc3bca13a162e288917b&role=sharePaid"}></video>
+
+## 1\. Next.js作为全栈框架
+
+### 全栈开发简介
+
+Next.js不仅是一个强大的前端框架，它是一个真正的全栈开发框架。这意味着你可以使用同一个项目、同一种语言（JavaScript/TypeScript）来开发网站的前端界面和后端逻辑。
+
+全栈开发的优势：
+
+- **技术栈统一**：前后端使用同一种语言，减少上下文切换成本
+
+- **代码共享**：类型定义、验证逻辑等可以在前后端共享
+
+- **开发效率提升**：一个项目同时处理前端和后端，工作流更流畅
+
+- **部署简化**：单一应用包含前端和后端，简化部署流程
+
+- **性能优化**：服务器组件和流式渲染提供更好的用户体验
+
+- **更好的SEO**：服务器渲染提供搜索引擎可读的完整HTML
+
+Next.js打破了传统前后端分离的壁垒，让全栈开发变得更加直观和高效。
+
+## 2\. API Routes：构建后端服务
+
+Next.js提供了两种方式来构建API：Pages Router中的API Routes和App Router中的Route Handlers。
+
+### App Router中的Route Handlers
+
+在App Router结构中，API端点使用Route Handlers，位于app/api/目录：
+
+```powershell
+app/
+└── api/
+    ├── hello/
+    │   └── route.js    # GET /api/hello
+    ├── users/
+    │   └── route.js    # GET, POST /api/users
+    └── products/
+        ├── route.js    # GET, POST /api/products
+        └── [id]/
+            └── route.js # GET, PUT, DELETE /api/products/1
+```
+
+基本API实现：
+
+```javascript
+// app/api/hello/route.js
+export async function GET() {
+  return Response.json({ message: '你好，世界！' });
+}
+```
+
+### 处理不同HTTP方法
+
+Route Handlers可以为不同HTTP方法定义不同的处理函数：
+
+```javascript
+// app/api/users/route.js
+export async function GET() {
+  // 获取用户列表
+  const users = [
+    { id: 1, name: '张三', email: 'zhangsan@example.com' },
+    { id: 2, name: '李四', email: 'lisi@example.com' }
+  ];
+  return Response.json(users);
+}
+
+export async function POST(request) {
+  // 创建新用户
+  const data = await request.json();
+
+  // 验证数据
+  if (!data.name || !data.email) {
+    return Response.json(
+      { error: '姓名和邮箱是必填项' },
+      { status: 400 }
+    );
+  }
+
+  // 实际应用中，这里会保存到数据库
+  const newUser = { id: 3, ...data };
+
+  return Response.json(newUser, { status: 201 });
+}
+```
+
+### 处理动态路由
+
+API也支持动态路由参数，方便处理特定资源：
+
+```javascript
+// app/api/users/[id]/route.js
+export async function GET(request, { params }) {
+  const { id } = params;
+
+  // 模拟数据库查询
+  const users = [
+    { id: 1, name: '张三', email: 'zhangsan@example.com' },
+    { id: 2, name: '李四', email: 'lisi@example.com' }
+  ];
+
+  const user = users.find(u => u.id === parseInt(id));
+
+  if (!user) {
+    return Response.json(
+      { error: '用户不存在' },
+      { status: 404 }
+    );
+  }
+
+  return Response.json(user);
+}
+
+export async function PUT(request, { params }) {
+  const { id } = params;
+  const data = await request.json();
+
+  // 实际中这里会更新数据库
+  const updatedUser = { id: parseInt(id), ...data };
+
+  return Response.json(updatedUser);
+}
+
+export async function DELETE(request, { params }) {
+  const { id } = params;
+
+  // 实际中这里会从数据库删除
+
+  // 成功删除后返回204状态码（无内容）
+  return new Response(null, { status: 204 });
+}
+```
+
+### 请求和响应处理
+
+Next.js使用标准的Request和Response API，方便处理请求：
+
+```javascript
+// app/api/search/route.js
+export async function GET(request) {
+  // 获取URL参数
+  const { searchParams } = new URL(request.url);
+  const query = searchParams.get('q');
+  const limit = parseInt(searchParams.get('limit') || '10');
+
+  if (!query) {
+    return Response.json(
+      { error: '搜索词是必需的' },
+      { status: 400 }
+    );
+  }
+
+  // 模拟搜索结果
+  const results = Array.from({ length: limit }, (_, i) => ({
+    id: i + 1,
+    title: `搜索结果 ${i + 1} 关于 "${query}"`
+  }));
+
+  return Response.json({
+    query,
+    limit,
+    results
+  });
+}
+```
+
+## 3\. 数据获取方法
+
+Next.js提供了多种数据获取方式，既可以在服务器端也可以在客户端获取数据。
+
+### 服务器组件中的数据获取
+
+在服务器组件中，你可以直接使用async/await获取数据：
+
+```javascript
+// app/users/page.jsx (服务器组件)
+async function getUsers() {
+  // 从API获取用户数据
+  const res = await fetch('https://api.example.com/users');
+  if (!res.ok) throw new Error('获取用户数据失败');
+  return res.json();
+}
+
+export default async function UsersPage() {
+  const users = await getUsers();
+
+  return (
+    <div>
+      <h1>用户列表</h1>
+      <ul className="grid gap-4">
+        {users.map(user => (
+          <li key={user.id} className="border p-4 rounded">
+            <h2 className="font-bold">{user.name}</h2>
+            <p>{user.email}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+```
+
+### 客户端数据获取
+
+对于需要客户端交互的功能，可以使用SWR或React Query库：
+
+```javascript
+'use client'
+
+import { useState } from 'react';
+import useSWR from 'swr';
+
+// 获取函数
+const fetcher = (...args) => fetch(...args).then(res => res.json());
+
+export default function SearchComponent() {
+  const [query, setQuery] = useState('');
+
+  // 使用SWR获取和缓存数据
+  const { data, error, isLoading } = useSWR(
+    query ? `/api/search?q=${query}` : null,
+    fetcher
+  );
+
+  return (
+    <div className="my-8">
+      <h2 className="text-xl font-bold mb-4">搜索</h2>
+      <div className="flex gap-2">
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="输入搜索词..."
+          className="border p-2 rounded flex-grow"
+        />
+        <button className="bg-blue-500 text-white px-4 py-2 rounded">
+          搜索
+        </button>
+      </div>
+
+      <div className="mt-4">
+        {isLoading && <p>加载中...</p>}
+        {error && <p className="text-red-500">加载失败</p>}
+
+        {data && (
+          <ul className="space-y-2">
+            {data.results.map(item => (
+              <li key={item.id} className="border p-2 rounded">
+                {item.title}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+```
+
+## 4\. 实际应用场景
+
+下面看一些Next.js后端实际应用场景，让你理解如何在真实项目中使用这些功能。
+
+### 构建REST API
+
+完整的产品管理API示例：
+
+```javascript
+// app/api/products/route.js
+import { db } from '@/lib/db'; // 假设这是你的数据库连接
+
+export async function GET() {
+  try {
+    // 从数据库获取所有产品
+    const products = await db.products.findMany();
+    return Response.json(products);
+  } catch (error) {
+    return Response.json(
+      { error: '获取产品失败' },
+      { status: 500 }
+    );
+  }
+}
+
+export async function POST(request) {
+  try {
+    const productData = await request.json();
+
+    // 数据验证
+    if (!productData.name || !productData.price) {
+      return Response.json(
+        { error: '产品名称和价格是必填项' },
+        { status: 400 }
+      );
+    }
+
+    // 创建新产品
+    const newProduct = await db.products.create({
+      data: productData
+    });
+
+    return Response.json(newProduct, { status: 201 });
+  } catch (error) {
+    return Response.json(
+      { error: '创建产品失败' },
+      { status: 500 }
+    );
+  }
+}
+```
+
+### 文件上传处理
+
+处理图片上传的API示例：
+
+```javascript
+// app/api/upload/route.js
+import { writeFile } from 'fs/promises';
+import { join } from 'path';
+
+export async function POST(request) {
+  const formData = await request.formData();
+  const file = formData.get('file');
+
+  if (!file) {
+    return Response.json(
+      { error: '没有提供文件' },
+      { status: 400 }
+    );
+  }
+
+  const bytes = await file.arrayBuffer();
+  const buffer = Buffer.from(bytes);
+
+  // 确保文件名唯一
+  const fileName = `${Date.now()}-${file.name}`;
+  const path = join(process.cwd(), 'public/uploads', fileName);
+
+  try {
+    await writeFile(path, buffer);
+    return Response.json({
+      success: true,
+      fileName,
+      url: `/uploads/${fileName}`
+    });
+  } catch (error) {
+    console.error('上传错误', error);
+    return Response.json(
+      { error: '文件上传失败' },
+      { status: 500 }
+    );
+  }
+}
+```
+
+### 第三方API集成
+
+集成外部API的示例，如天气信息：
+
+```javascript
+// app/api/weather/route.js
+export async function GET(request) {
+  const { searchParams } = new URL(request.url);
+  const city = searchParams.get('city');
+
+  if (!city) {
+    return Response.json(
+      { error: '请提供城市名称' },
+      { status: 400 }
+    );
+  }
+
+  try {
+    // 调用外部天气API
+    const weatherApiKey = process.env.WEATHER_API_KEY;
+    const response = await fetch(
+      `https://api.weatherapi.com/v1/current.json?key=${weatherApiKey}&q=${city}`
+    );
+
+    const data = await response.json();
+
+    // 简化返回的数据
+    return Response.json({
+      city: data.location.name,
+      country: data.location.country,
+      temperature: data.current.temp_c,
+      condition: data.current.condition.text,
+      icon: data.current.condition.icon
+    });
+  } catch (error) {
+    return Response.json(
+      { error: '获取天气信息失败' },
+      { status: 500 }
+    );
+  }
+}
+```

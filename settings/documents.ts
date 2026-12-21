@@ -10,6 +10,31 @@ export const Documents: Paths[] = [
     spacer: true,
   },
   {
+    title: '掌握 Cursor',
+    href: '/cursor',
+    items: [
+      {
+        title: 'Cursor 简介与安装',
+        href: '/introduction',
+      },
+      {
+        title: '熟悉界面和工作区',
+        href: '/interface',
+      },
+      {
+        title: 'AI 编程核心：Chat',
+        href: '/chat',
+      },
+      {
+        title: 'Cursor Rules 规则',
+        href: '/rules',
+      },
+    ],
+  },
+  {
+    spacer: true,
+  },
+  {
     title: '基础知识',
     href: '/basics',
     items: [
@@ -20,6 +45,16 @@ export const Documents: Paths[] = [
       {
         title: 'Git基础概念',
         href: '/git',
+        items: [
+          {
+            title: 'Git 命令实战',
+            href: '/cli',
+          },
+          {
+            title: 'Cursor 可视化操作 Git',
+            href: '/cursor',
+          },
+        ],
       },
       {
         title: 'AI时代下的前端核心概念',

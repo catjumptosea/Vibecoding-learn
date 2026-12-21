@@ -2,6 +2,7 @@ import { createReadStream, promises as fs } from 'node:fs'
 import path from 'node:path'
 import { cache } from 'react'
 import { compileMDX } from 'next-mdx-remote/rsc'
+import GithubSlugger from 'github-slugger'
 import { type Element, type Text } from 'hast'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import rehypeCodeTitles from 'rehype-code-titles'
@@ -146,6 +147,7 @@ export async function getTable(
   headingsRegex.lastIndex = 0
 
   let match = headingsRegex.exec(mdx)
+  const slugger = new GithubSlugger()
 
   while (match !== null) {
     const level = match[1].length
@@ -154,21 +156,13 @@ export async function getTable(
     extractedHeadings.push({
       level,
       text,
-      href: `#${innerslug(text)}`,
+      href: `#${slugger.slug(text)}`,
     })
 
     match = headingsRegex.exec(mdx)
   }
 
   return extractedHeadings
-}
-
-function innerslug(text: string) {
-  return text
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, '-')
-    .replace(/[^a-zA-Z0-9\u4e00-\u9fa5\-_]/g, '')
 }
 
 const pathIndexMap = new Map(PageRoutes.map((route, index) => [route.href, index]))
