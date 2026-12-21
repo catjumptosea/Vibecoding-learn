@@ -44,6 +44,7 @@ async function parseMdx<Frontmatter>(rawMdx: string) {
           rehypeSlug,
           rehypeAutolinkHeadings,
           postCopy,
+          nestedOrderedListStyle,
         ],
         remarkPlugins: [remarkGfm],
       },
@@ -197,6 +198,21 @@ const postCopy = () => (tree: Node) => {
     if (node.tagName === 'pre' && node.raw) {
       node.properties = node.properties || {}
       node.properties.raw = node.raw
+    }
+  })
+}
+
+const nestedOrderedListStyle = () => (tree: Node) => {
+  visit(tree, 'element', (node: Element) => {
+    if (node.tagName !== 'ol') return
+
+    for (const child of node.children) {
+      if (child.type !== 'element' || child.tagName !== 'li') continue
+      for (const childNode of child.children) {
+        if (childNode.type === 'element' && childNode.tagName === 'ol') {
+          Object.assign(childNode.properties ?? {}, { type: 'a' })
+        }
+      }
     }
   })
 }
