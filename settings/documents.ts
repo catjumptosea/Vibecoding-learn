@@ -2,21 +2,36 @@ import { type Paths } from '@/lib/pageroutes'
 
 export const Documents: Paths[] = [
   {
-    heading: 'Introduction',
-    title: 'Basic Setup',
-    href: '/basic-setup',
+    heading: '开篇',
+    title: '引言',
+    href: '/introduction',
+  },
+  {
+    spacer: true,
+  },
+  {
+    title: '基础知识',
+    href: '/basics',
     items: [
       {
-        title: 'Installation',
-        href: '/installation',
+        title: 'AI时代下的开发环境',
+        href: '/dev-environment',
       },
       {
-        title: 'Setup',
-        href: '/setup',
+        title: 'Git基础概念',
+        href: '/git',
       },
       {
-        title: 'Changelog',
-        href: '/changelog',
+        title: 'AI时代下的前端核心概念',
+        href: '/frontend',
+      },
+      {
+        title: 'AI时代下的后端的核心概念',
+        href: '/backend',
+      },
+      {
+        title: 'AI编程中的安全',
+        href: '/security',
       },
     ],
   },
@@ -24,75 +39,28 @@ export const Documents: Paths[] = [
     spacer: true,
   },
   {
-    title: 'Navigation',
-    href: '/navigation',
-    heading: 'Documents',
-  },
-  {
-    title: 'Structure',
-    href: '/structure',
+    title: 'AI赋能下的前端开发：Next.js框架基础',
+    href: '/nextjs',
     items: [
       {
-        title: 'Deep',
-        href: '/deep',
-        items: [
-          {
-            title: 'Deeper',
-            href: '/deeper',
-            items: [
-              {
-                title: 'Even deeper',
-                href: '/even-deeper',
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    spacer: true,
-  },
-  {
-    title: 'Markdown',
-    href: '/markdown',
-    heading: 'Components',
-    items: [
-      {
-        title: 'Cards',
-        href: '/cards',
+        title: '框架基础与项目创建',
+        href: '/framework',
       },
       {
-        title: 'Diagrams',
-        href: '/diagrams',
+        title: '项目结构与路由系统',
+        href: '/routing',
       },
       {
-        title: 'Filetree',
-        href: '/filetree',
+        title: '组件与UI开发',
+        href: '/components',
       },
       {
-        title: 'Lists',
-        href: '/lists',
+        title: 'Next.js后端能力',
+        href: '/backend',
       },
       {
-        title: 'Maths',
-        href: '/maths',
-      },
-      {
-        title: 'Notes',
-        href: '/notes',
-      },
-      {
-        title: 'Steps',
-        href: '/steps',
-      },
-      {
-        title: 'Table',
-        href: '/table',
-      },
-      {
-        title: 'Tabs',
-        href: '/tabs',
+        title: '部署全栈项目',
+        href: '/deployment',
       },
     ],
   },
