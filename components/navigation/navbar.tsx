@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { LuArrowUpRight, LuGithub } from 'react-icons/lu'
+import { LuGithub } from 'react-icons/lu'
 
 import { Anchor } from '@/components/anchor'
 import { Logo } from '@/components/navigation/logo'
@@ -56,11 +56,8 @@ export function NavMenu({ isSheet = false }) {
             className="flex items-center gap-1 text-sm"
             href={item.href}
             key={item.title + item.href}
-            rel={item.external ? 'noopener noreferrer' : undefined}
-            target={item.external ? '_blank' : undefined}
           >
-            {item.title}{' '}
-            {item.external && <LuArrowUpRight className="h-3 w-3 align-super" strokeWidth={3} />}
+            {item.title}
           </Anchor>
         )
         return isSheet ? (

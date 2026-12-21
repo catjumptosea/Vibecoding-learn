@@ -42,16 +42,44 @@
     }
   },
   {
+    "slug": "/basics/dev-environment/git",
+    "title": "安装 Git",
+    "description": "检查、安装并基础配置 Git，为 AI 编程建立可回退的版本控制环境。",
+    "content": "### Git 安装与配置\n\n[1.3.3 Git入门：必学！AI编程的后悔药](/docs/basics/git)\n\n![git install](/docs-assets/00332dd2dcfbc277.png)\n\n#### 什么是Git？\n\n[Git](https://git-scm.com/)\n\n#### 为什么在AI开发中Git尤其重要？\n\n1. **实验保护**\n\n2. AI可能生成多个版本的解决方案\n\n3. 通过分支功能安全地测试不同方案\n\n4. 随时可以回退到稳定版本\n\n5. **变更追踪**\n\n6. 清晰记录AI修改的内容\n\n7. 方便对比前后代码的差异\n\n8. 帮助理解AI的改动逻辑\n\n#### 检查自己的电脑是否有安装git\n\n先检查自己的电脑是否默认有git，打开自己的Terminal，输入以下命令\n\n```json\ngit --version\n```\n\n如果有像我下图一样打印出东西，那么就说明你电脑中有git，可以不用安装了\n\n![git install](/docs-assets/63e23715acb8b210.png)\n\n如果没有git，需要按照下面的操作流程安装git。\n\n#### 安装步骤\n\n##### Windows系统\n\n1. 访问Git官网 ([https://git-scm.com](https://git-scm.com/))\n\n2. 下载Windows版本的安装程序\n\n3. 运行安装程序，使用默认选项即可\n\n4. 安装完成后，打开命令提示符验证：\n\n```bash\ngit --version\n```\n\n##### MacOS系统\n\n1. **方式1： 使用包管理器Homebrew安装（推荐**\\*\\*）：\\*\\*\n\n```bash\nbrew install git\n```\n\n1. **方式2：通过命令行工具自动安装：**\n\n```bash\nxcode-select --install\n```\n\n#### 验证安装\n\n完成安装后，可以通过以下命令验证：\n\n```bash\ngit --version\n```\n\n#### 基础配置\n\n安装完成后，需要进行一些基本配置：\n\n```bash\ngit config --global user.name \"你的名字\"\ngit config --global user.email \"你的邮箱\"\n```\n\n#### 使用建议\n\n#### 注意事项\n\n1. 每次让AI修改重要代码前，确保当前代码已提交\n\n2. 给每个AI改动添加清晰的提交信息，方便追踪\n\n3. 重要的实验性改动建议创建新分支\n\n4. 定期推送到远程仓库保证代码安全\n\n通过以上配置和使用建议，你就可以安全地进行AI辅助开发，让Git成为你的保护伞，无需担心AI改动带来的风险。记住，好的版本控制习惯能让你的AI开发之旅更加顺畅。\n",
+    "_searchMeta": {
+      "cleanContent": "git 1 3 3 git ai git install git git ai git ai ai ai git git terminal git git install git git windows git https: git-scm com windows macos 1 homebrew 2 ai ai ai git ai ai",
+      "headings": [],
+      "keywords": [
+        "Git",
+        "Homebrew",
+        "开发环境",
+        "安装",
+        "实验保护",
+        "变更追踪",
+        "方式1： 使用包管理器Homebrew安装（推荐",
+        "方式2：通过命令行工具自动安装：",
+        "json\ngit --version",
+        "如果有像我下图一样打印出东西，那么就说明你电脑中有git，可以不用安装了\n\n![git install](/docs-assets/63e23715acb8b210.png)\n\n如果没有git，需要按照下面的操作流程安装git。\n\n#### 安装步骤\n\n##### Windows系统\n\n1. 访问Git官网 ([https://git-scm.com](https://git-scm.com/))\n\n2. 下载Windows版本的安装程序\n\n3. 运行安装程序，使用默认选项即可\n\n4. 安装完成后，打开命令提示符验证：",
+        "bash\ngit --version",
+        "##### MacOS系统\n\n1. **方式1： 使用包管理器Homebrew安装（推荐**\\*\\*）：\\*\\*",
+        "bash\nbrew install git",
+        "1. **方式2：通过命令行工具自动安装：**",
+        "bash\nxcode-select --install",
+        "#### 验证安装\n\n完成安装后，可以通过以下命令验证：",
+        "#### 基础配置\n\n安装完成后，需要进行一些基本配置：",
+        "bash\ngit config --global user.name \"你的名字\"\ngit config --global user.email \"你的邮箱\""
+      ]
+    }
+  },
+  {
     "slug": "/basics/dev-environment",
     "title": "AI时代下的开发环境",
-    "description": "认识 Node.js、Python 与 Git 在 AI 开发中的作用，并完成它们的安装与基础配置。",
-    "content": "## Node.js\n\n![node install](/docs-assets/57b27dbcd7f2277a.png)\n\n### 什么是Node.js？\n\nJavascript这门语言是网页开发、小程序开发的必备语言。并且你甚至可以用它来开发App和后端。是新手入门AI应用最建议学习的语言。\n\n在AI应用开发中，我们需要Node.js来运行我们的代码，并通过npm（Node包管理器）安装各种AI相关的工具包。\n\n### 为什么AI开发需要安装Node.js？\n\n1. **运行环境**\n\n2. 运行我们的AI应用代码\n\n3. 支持前端和后端开发\n\n4. 处理与AI服务的通信\n\n5. **包管理**\n\n6. 通过npm安装AI相关的库\n\n7. 管理项目依赖\n\n8. 获取各种开发工具\n\n### 安装步骤\n\n#### Windows系统\n\n1. 访问Node.js官网 ([https://nodejs.org](https://nodejs.org/))\n\n2. 下载\"LTS\"版本（长期支持版，更稳定）\n\n3. 运行下载的安装程序\n\n4. 全程点击\"下一步\"使用默认设置即可\n\n5. 安装完成后，打开命令提示符（按Win+R，输入cmd）验证：\n\n```bash\nnode --version\nnpm --version\n```\n\n#### MacOS系统\n\n1. 访问Node.js官网 ([https://nodejs.org](https://nodejs.org/))\n\n2. 下载macOS版本的\"LTS\"安装包\n\n3. 双击打开并安装\n\n4. 打开终端（Terminal）验证安装：\n\n```bash\nnode --version\nnpm --version\n```\n\n### 验证安装\n\n完成安装后，打开终端或命令提示符，输入以下命令确认安装成功：\n\n1. 检查Node.js版本\n\n```bash\nnode --version\n```\n\n1. 检查npm版本\n\n```bash\nnpm --version\n```\n\n如果能看到版本号，说明安装成功了。\n\n### 简单测试\n\n你可以通过以下步骤测试Node.js是否正常工作：\n\n1. 打开终端或命令提示符\n\n2. 输入`node`进入Node.js环境\n\n3. 输入以下代码测试：\n\n```javascript\nconsole.log('Hello, AI Developer!')\n```\n\n1. 按Ctrl+C两次退出Node.js环境\n\n### 注意事项\n\n1. 安装时需要管理员权限\n\n2. 如果安装后命令无效，可能需要重启电脑\n\n3. 建议安装LTS（长期支持）版本，而不是最新版\n\n4. 如果之前安装过Node.js，建议先卸载旧版本\n\n完成以上步骤后，你就成功安装了Node.js，为接下来的AI应用开发做好了准备。Node.js将帮助我们运行代码，而npm则让我们能够使用丰富的AI开发工具包。\n\n## Python\n\n![python install](/docs-assets/762476fb6cd7762f.png)\n\n### 什么是 Python\n\nPython是一种可以让你快速工作的编程语言，就像我们日常交流用的语言（如中文、英文）一样，不过它是人和计算机交流的语言。以盖房子为例，编程语言是建筑工人和建筑图纸之间沟通的方式，Python 就是其中一种简单好用的沟通方式，让计算机能理解我们的指令并完成任务。\n\n### 为什么 AI 开发需要安装Python？\n\n1. **运行环境**\n\n2. 运行我们的AI应用代码\n\n3. 支持后端开发\n\n4. 处理与前端的通信\n\n5. **包管理**\n\n6. 通过pip安装应用的库\n\n7. 管理项目依赖\n\n8. 获取各种开发工具\n\n### 安装步骤\n\n#### Windows系统\n\n1. 访问 https://www.python.org/downloads/windows/\n\n2. 选择Stable Releases(稳定版)下面的安装包\n\n3. 下载完成后，双击安装包，按照提示进行安装。\n\n4. 在安装过程中，勾选 “Add Python to PATH” 选项，这将使 Python 可以在命令行中直接运行。\n\n5. 完成安装后，在 “Start” 菜单中搜索 “Python”，打开 Python Shell 进行测试。\n\n#### MacOS系统\n\nTips：最新的Macos一般都自带Python，无需安装只需执行第5步查看即可\n\n1. 访问 https://www.python.org/downloads/macos/\n\n2. 选择Stable Releases(稳定版)下面的安装包\n\n3. 下载完成后，双击安装包，按照提示进行安装。\n\n4. 安装完成后，打开 “Terminal” 应用程序。\n\n5. 输入 `python3 --version`，确认是否安装成功，如果安装成功会显示 Python 的版本号。\n\n![python install](/docs-assets/af37ec6047d196c6.png)\n\n#### Linux 平台\n\n1. 大多数 Linux 发行版已经预装了 Python，但可能需要更新或升级到最新版本。\n\n2. 打开终端，输入以下命令更新系统软件列表：\n\n3. **基于 Red Hat 的系统（如 Fedora）** ：`sudo yum update`\n\n4. **基于 Debian 的系统（如 Ubuntu）** ：`sudo apt-get update`\n\n5. 输入以下命令安装 Python：\n\n6. **基于 Red Hat 的系统** ：`sudo yum install python3`\n\n7. **基于 Debian 的系统** ：`sudo apt-get install python3`\n\n8. 安装完成后，输入 `python3 --version`，确认是否安装成功。\n\n### 验证安装\n\n1. 打开终端或命令提示符窗口。\n\n2. 输入 `python --version` 或 `python3 --version`，检查 Python 是否安装成功并显示版本号。\n\n### 简单测试\n\n1. 打开终端或命令提示符窗口。\n\n2. 输入Python并敲回车\n\n3. 输入 `print(\"Hello, World!\"``)`\n\n![python install](/docs-assets/4fc3fb11df951635.png)\n\n### 注意事项\n\n1. 上面提到过pip是Python的包管理，现在最新版都默认安装了不需要手动安装。\n\n如何验证？\n\n输入 pip3 --version\n\n![python install](/docs-assets/a89f1096393e8654.png)\n\n1. 建议安装稳定版(Stable Releases)\n\n完成以上步骤后，你就成功安装了Python，为接下来的AI应用开发做好了准备。Python将帮助我们运行代码，而pip则让我们能够使用丰富的AI开发工具包。\n\n## Git 安装与配置\n\n[1.3.3 Git入门：必学！AI编程的后悔药](/docs/basics/git)\n\n![git install](/docs-assets/00332dd2dcfbc277.png)\n\n### 什么是Git？\n\n[Git](https://git-scm.com/)\n\n### 为什么在AI开发中Git尤其重要？\n\n1. **实验保护**\n\n2. AI可能生成多个版本的解决方案\n\n3. 通过分支功能安全地测试不同方案\n\n4. 随时可以回退到稳定版本\n\n5. **变更追踪**\n\n6. 清晰记录AI修改的内容\n\n7. 方便对比前后代码的差异\n\n8. 帮助理解AI的改动逻辑\n\n### 检查自己的电脑是否有安装git\n\n先检查自己的电脑是否默认有git，打开自己的Terminal，输入以下命令\n\n```json\ngit --version\n```\n\n如果有像我下图一样打印出东西，那么就说明你电脑中有git，可以不用安装了\n\n![git install](/docs-assets/63e23715acb8b210.png)\n\n如果没有git，需要按照下面的操作流程安装git。\n\n### 安装步骤\n\n#### Windows系统\n\n1. 访问Git官网 ([https://git-scm.com](https://git-scm.com/))\n\n2. 下载Windows版本的安装程序\n\n3. 运行安装程序，使用默认选项即可\n\n4. 安装完成后，打开命令提示符验证：\n\n```bash\ngit --version\n```\n\n#### MacOS系统\n\n1. **方式1： 使用包管理器Homebrew安装（推荐**\\*\\*）：\\*\\*\n\n```bash\nbrew install git\n```\n\n1. **方式2：通过命令行工具自动安装：**\n\n```bash\nxcode-select --install\n```\n\n### 验证安装\n\n完成安装后，可以通过以下命令验证：\n\n```bash\ngit --version\n```\n\n### 基础配置\n\n安装完成后，需要进行一些基本配置：\n\n```bash\ngit config --global user.name \"你的名字\"\ngit config --global user.email \"你的邮箱\"\n```\n\n### 使用建议\n\n### 注意事项\n\n1. 每次让AI修改重要代码前，确保当前代码已提交\n\n2. 给每个AI改动添加清晰的提交信息，方便追踪\n\n3. 重要的实验性改动建议创建新分支\n\n4. 定期推送到远程仓库保证代码安全\n\n通过以上配置和使用建议，你就可以安全地进行AI辅助开发，让Git成为你的保护伞，无需担心AI改动带来的风险。记住，好的版本控制习惯能让你的AI开发之旅更加顺畅。\n",
+    "description": "认识 Node.js、Python 与 Git 在 AI 开发中的作用，并按需完成安装与配置。",
+    "content": "## 本章导读\n\nAI 时代的开发环境主要围绕 Node.js、Python 和 Git 三个工具展开。它们分别承担运行 JavaScript 项目、支撑 AI/Python 生态，以及追踪代码变更的角色。\n\n建议按顺序阅读：\n\n* [Node.js](/docs/basics/dev-environment/node)：运行前端工具链、Next.js 项目和绝大多数 AI 开发 CLI。\n* [Python](/docs/basics/dev-environment/python)：运行 AI 脚本、数据处理与后端服务。\n* [安装 Git](/docs/basics/dev-environment/git)：建立代码版本管理基础，为后续 [Git 基础概念](/docs/basics/git) 做准备。\n\n如果你的电脑已经安装了其中某个工具，可以直接跳到对应页面查看验证方式。\n",
     "_searchMeta": {
-      "cleanContent": "node js node install node js javascript app ai ai node js npm node ai ai node js ai ai npm ai windows node js https: nodejs org lts win r cmd macos node js https: nodejs org macos lts terminal node js npm node js node node js ctrl c node js lts node js node js ai node js npm ai python python install python python python ai python ai pip windows https: www python org downloads windows stable releases add python to path python start python python shell macos tips macos python 5 https: www python org downloads macos stable releases terminal python3 --version python python install linux linux python red hat fedora sudo yum update debian ubuntu sudo apt-get update python red hat sudo yum install python3 debian sudo apt-get install python3 python3 --version python --version python3 --version python python print hello world python install pip python pip3 --version python install stable releases python ai python pip ai git 1 3 3 git ai git install git git ai git ai ai ai git git terminal git git install git git windows git https: git-scm com windows macos 1 homebrew 2 ai ai ai git ai ai",
+      "cleanContent": "ai node js python git javascript ai python node js next js ai cli python ai git git",
       "headings": [
-        "Node.js",
-        "Python",
-        "Git 安装与配置"
+        "本章导读"
       ],
       "keywords": [
         "Node.js",
@@ -59,46 +87,63 @@
         "Git",
         "开发环境",
         "安装",
-        "Git 安装与配置",
+        "本章导读"
+      ]
+    }
+  },
+  {
+    "slug": "/basics/dev-environment/node",
+    "title": "Node.js",
+    "description": "认识 Node.js 在 AI 开发中的作用，并完成安装、验证与基础测试。",
+    "content": "### Node.js\n\n![node install](/docs-assets/57b27dbcd7f2277a.png)\n\n#### 什么是Node.js？\n\nJavascript这门语言是网页开发、小程序开发的必备语言。并且你甚至可以用它来开发App和后端。是新手入门AI应用最建议学习的语言。\n\n在AI应用开发中，我们需要Node.js来运行我们的代码，并通过npm（Node包管理器）安装各种AI相关的工具包。\n\n#### 为什么AI开发需要安装Node.js？\n\n1. **运行环境**\n\n2. 运行我们的AI应用代码\n\n3. 支持前端和后端开发\n\n4. 处理与AI服务的通信\n\n5. **包管理**\n\n6. 通过npm安装AI相关的库\n\n7. 管理项目依赖\n\n8. 获取各种开发工具\n\n#### 安装步骤\n\n##### Windows系统\n\n1. 访问Node.js官网 ([https://nodejs.org](https://nodejs.org/))\n\n2. 下载\"LTS\"版本（长期支持版，更稳定）\n\n3. 运行下载的安装程序\n\n4. 全程点击\"下一步\"使用默认设置即可\n\n5. 安装完成后，打开命令提示符（按Win+R，输入cmd）验证：\n\n```bash\nnode --version\nnpm --version\n```\n\n##### MacOS系统\n\n1. 访问Node.js官网 ([https://nodejs.org](https://nodejs.org/))\n\n2. 下载macOS版本的\"LTS\"安装包\n\n3. 双击打开并安装\n\n4. 打开终端（Terminal）验证安装：\n\n```bash\nnode --version\nnpm --version\n```\n\n#### 验证安装\n\n完成安装后，打开终端或命令提示符，输入以下命令确认安装成功：\n\n1. 检查Node.js版本\n\n```bash\nnode --version\n```\n\n1. 检查npm版本\n\n```bash\nnpm --version\n```\n\n如果能看到版本号，说明安装成功了。\n\n#### 简单测试\n\n你可以通过以下步骤测试Node.js是否正常工作：\n\n1. 打开终端或命令提示符\n\n2. 输入`node`进入Node.js环境\n\n3. 输入以下代码测试：\n\n```javascript\nconsole.log('Hello, AI Developer!')\n```\n\n1. 按Ctrl+C两次退出Node.js环境\n\n#### 注意事项\n\n1. 安装时需要管理员权限\n\n2. 如果安装后命令无效，可能需要重启电脑\n\n3. 建议安装LTS（长期支持）版本，而不是最新版\n\n4. 如果之前安装过Node.js，建议先卸载旧版本\n\n完成以上步骤后，你就成功安装了Node.js，为接下来的AI应用开发做好了准备。Node.js将帮助我们运行代码，而npm则让我们能够使用丰富的AI开发工具包。\n",
+    "_searchMeta": {
+      "cleanContent": "node js node install node js javascript app ai ai node js npm node ai ai node js ai ai npm ai windows node js https: nodejs org lts win r cmd macos node js https: nodejs org macos lts terminal node js npm node js node node js ctrl c node js lts node js node js ai node js npm ai",
+      "headings": [],
+      "keywords": [
+        "Node.js",
+        "npm",
+        "开发环境",
+        "安装",
+        "运行环境",
+        "包管理",
+        "bash\nnode --version\nnpm --version",
+        "##### MacOS系统\n\n1. 访问Node.js官网 ([https://nodejs.org](https://nodejs.org/))\n\n2. 下载macOS版本的\"LTS\"安装包\n\n3. 双击打开并安装\n\n4. 打开终端（Terminal）验证安装：",
+        "#### 验证安装\n\n完成安装后，打开终端或命令提示符，输入以下命令确认安装成功：\n\n1. 检查Node.js版本",
+        "bash\nnode --version",
+        "1. 检查npm版本",
+        "bash\nnpm --version",
+        "如果能看到版本号，说明安装成功了。\n\n#### 简单测试\n\n你可以通过以下步骤测试Node.js是否正常工作：\n\n1. 打开终端或命令提示符\n\n2. 输入",
+        "进入Node.js环境\n\n3. 输入以下代码测试：",
+        "javascript\nconsole.log('Hello, AI Developer!')"
+      ]
+    }
+  },
+  {
+    "slug": "/basics/dev-environment/python",
+    "title": "Python",
+    "description": "认识 Python 在 AI 开发中的作用，并完成安装、验证与基础测试。",
+    "content": "### Python\n\n![python install](/docs-assets/762476fb6cd7762f.png)\n\n#### 什么是 Python\n\nPython是一种可以让你快速工作的编程语言，就像我们日常交流用的语言（如中文、英文）一样，不过它是人和计算机交流的语言。以盖房子为例，编程语言是建筑工人和建筑图纸之间沟通的方式，Python 就是其中一种简单好用的沟通方式，让计算机能理解我们的指令并完成任务。\n\n#### 为什么 AI 开发需要安装Python？\n\n1. **运行环境**\n\n2. 运行我们的AI应用代码\n\n3. 支持后端开发\n\n4. 处理与前端的通信\n\n5. **包管理**\n\n6. 通过pip安装应用的库\n\n7. 管理项目依赖\n\n8. 获取各种开发工具\n\n#### 安装步骤\n\n##### Windows系统\n\n1. 访问 https://www.python.org/downloads/windows/\n\n2. 选择Stable Releases(稳定版)下面的安装包\n\n3. 下载完成后，双击安装包，按照提示进行安装。\n\n4. 在安装过程中，勾选 “Add Python to PATH” 选项，这将使 Python 可以在命令行中直接运行。\n\n5. 完成安装后，在 “Start” 菜单中搜索 “Python”，打开 Python Shell 进行测试。\n\n##### MacOS系统\n\nTips：最新的Macos一般都自带Python，无需安装只需执行第5步查看即可\n\n1. 访问 https://www.python.org/downloads/macos/\n\n2. 选择Stable Releases(稳定版)下面的安装包\n\n3. 下载完成后，双击安装包，按照提示进行安装。\n\n4. 安装完成后，打开 “Terminal” 应用程序。\n\n5. 输入 `python3 --version`，确认是否安装成功，如果安装成功会显示 Python 的版本号。\n\n![python install](/docs-assets/af37ec6047d196c6.png)\n\n##### Linux 平台\n\n1. 大多数 Linux 发行版已经预装了 Python，但可能需要更新或升级到最新版本。\n\n2. 打开终端，输入以下命令更新系统软件列表：\n\n3. **基于 Red Hat 的系统（如 Fedora）** ：`sudo yum update`\n\n4. **基于 Debian 的系统（如 Ubuntu）** ：`sudo apt-get update`\n\n5. 输入以下命令安装 Python：\n\n6. **基于 Red Hat 的系统** ：`sudo yum install python3`\n\n7. **基于 Debian 的系统** ：`sudo apt-get install python3`\n\n8. 安装完成后，输入 `python3 --version`，确认是否安装成功。\n\n#### 验证安装\n\n1. 打开终端或命令提示符窗口。\n\n2. 输入 `python --version` 或 `python3 --version`，检查 Python 是否安装成功并显示版本号。\n\n#### 简单测试\n\n1. 打开终端或命令提示符窗口。\n\n2. 输入Python并敲回车\n\n3. 输入 `print(\"Hello, World!\")`\n\n![python install](/docs-assets/4fc3fb11df951635.png)\n\n#### 注意事项\n\n1. 上面提到过pip是Python的包管理，现在最新版都默认安装了不需要手动安装。\n\n如何验证？\n\n输入 pip3 --version\n\n![python install](/docs-assets/a89f1096393e8654.png)\n\n1. 建议安装稳定版(Stable Releases)\n\n完成以上步骤后，你就成功安装了Python，为接下来的AI应用开发做好了准备。Python将帮助我们运行代码，而pip则让我们能够使用丰富的AI开发工具包。\n",
+    "_searchMeta": {
+      "cleanContent": "python python install python python python ai python ai pip windows https: www python org downloads windows stable releases add python to path python start python python shell macos tips macos python 5 https: www python org downloads macos stable releases terminal python3 --version python python install linux linux python red hat fedora sudo yum update debian ubuntu sudo apt-get update python red hat sudo yum install python3 debian sudo apt-get install python3 python3 --version python --version python3 --version python python print hello world python install pip python pip3 --version python install stable releases python ai python pip ai",
+      "headings": [],
+      "keywords": [
+        "Python",
+        "pip",
+        "开发环境",
+        "安装",
         "运行环境",
         "包管理",
         "基于 Red Hat 的系统（如 Fedora）",
         "基于 Debian 的系统（如 Ubuntu）",
         "基于 Red Hat 的系统",
         "基于 Debian 的系统",
-        "实验保护",
-        "变更追踪",
-        "方式1： 使用包管理器Homebrew安装（推荐",
-        "方式2：通过命令行工具自动安装：",
-        "bash\nnode --version\nnpm --version",
-        "#### MacOS系统\n\n1. 访问Node.js官网 ([https://nodejs.org](https://nodejs.org/))\n\n2. 下载macOS版本的\"LTS\"安装包\n\n3. 双击打开并安装\n\n4. 打开终端（Terminal）验证安装：",
-        "### 验证安装\n\n完成安装后，打开终端或命令提示符，输入以下命令确认安装成功：\n\n1. 检查Node.js版本",
-        "bash\nnode --version",
-        "1. 检查npm版本",
-        "bash\nnpm --version",
-        "如果能看到版本号，说明安装成功了。\n\n### 简单测试\n\n你可以通过以下步骤测试Node.js是否正常工作：\n\n1. 打开终端或命令提示符\n\n2. 输入",
-        "进入Node.js环境\n\n3. 输入以下代码测试：",
-        "javascript\nconsole.log('Hello, AI Developer!')",
-        "1. 按Ctrl+C两次退出Node.js环境\n\n### 注意事项\n\n1. 安装时需要管理员权限\n\n2. 如果安装后命令无效，可能需要重启电脑\n\n3. 建议安装LTS（长期支持）版本，而不是最新版\n\n4. 如果之前安装过Node.js，建议先卸载旧版本\n\n完成以上步骤后，你就成功安装了Node.js，为接下来的AI应用开发做好了准备。Node.js将帮助我们运行代码，而npm则让我们能够使用丰富的AI开发工具包。\n\n## Python\n\n![python install](/docs-assets/762476fb6cd7762f.png)\n\n### 什么是 Python\n\nPython是一种可以让你快速工作的编程语言，就像我们日常交流用的语言（如中文、英文）一样，不过它是人和计算机交流的语言。以盖房子为例，编程语言是建筑工人和建筑图纸之间沟通的方式，Python 就是其中一种简单好用的沟通方式，让计算机能理解我们的指令并完成任务。\n\n### 为什么 AI 开发需要安装Python？\n\n1. **运行环境**\n\n2. 运行我们的AI应用代码\n\n3. 支持后端开发\n\n4. 处理与前端的通信\n\n5. **包管理**\n\n6. 通过pip安装应用的库\n\n7. 管理项目依赖\n\n8. 获取各种开发工具\n\n### 安装步骤\n\n#### Windows系统\n\n1. 访问 https://www.python.org/downloads/windows/\n\n2. 选择Stable Releases(稳定版)下面的安装包\n\n3. 下载完成后，双击安装包，按照提示进行安装。\n\n4. 在安装过程中，勾选 “Add Python to PATH” 选项，这将使 Python 可以在命令行中直接运行。\n\n5. 完成安装后，在 “Start” 菜单中搜索 “Python”，打开 Python Shell 进行测试。\n\n#### MacOS系统\n\nTips：最新的Macos一般都自带Python，无需安装只需执行第5步查看即可\n\n1. 访问 https://www.python.org/downloads/macos/\n\n2. 选择Stable Releases(稳定版)下面的安装包\n\n3. 下载完成后，双击安装包，按照提示进行安装。\n\n4. 安装完成后，打开 “Terminal” 应用程序。\n\n5. 输入",
-        "，确认是否安装成功，如果安装成功会显示 Python 的版本号。\n\n![python install](/docs-assets/af37ec6047d196c6.png)\n\n#### Linux 平台\n\n1. 大多数 Linux 发行版已经预装了 Python，但可能需要更新或升级到最新版本。\n\n2. 打开终端，输入以下命令更新系统软件列表：\n\n3. **基于 Red Hat 的系统（如 Fedora）** ：",
-        "4. **基于 Debian 的系统（如 Ubuntu）** ：",
-        "5. 输入以下命令安装 Python：\n\n6. **基于 Red Hat 的系统** ：",
-        "7. **基于 Debian 的系统** ：",
-        "8. 安装完成后，输入",
-        "，确认是否安装成功。\n\n### 验证安装\n\n1. 打开终端或命令提示符窗口。\n\n2. 输入",
-        "或",
-        "，检查 Python 是否安装成功并显示版本号。\n\n### 简单测试\n\n1. 打开终端或命令提示符窗口。\n\n2. 输入Python并敲回车\n\n3. 输入",
-        ")",
-        "json\ngit --version",
-        "如果有像我下图一样打印出东西，那么就说明你电脑中有git，可以不用安装了\n\n![git install](/docs-assets/63e23715acb8b210.png)\n\n如果没有git，需要按照下面的操作流程安装git。\n\n### 安装步骤\n\n#### Windows系统\n\n1. 访问Git官网 ([https://git-scm.com](https://git-scm.com/))\n\n2. 下载Windows版本的安装程序\n\n3. 运行安装程序，使用默认选项即可\n\n4. 安装完成后，打开命令提示符验证：",
-        "bash\ngit --version",
-        "#### MacOS系统\n\n1. **方式1： 使用包管理器Homebrew安装（推荐**\\*\\*）：\\*\\*",
-        "bash\nbrew install git",
-        "1. **方式2：通过命令行工具自动安装：**",
-        "bash\nxcode-select --install",
-        "### 验证安装\n\n完成安装后，可以通过以下命令验证：",
-        "### 基础配置\n\n安装完成后，需要进行一些基本配置：",
-        "bash\ngit config --global user.name \"你的名字\"\ngit config --global user.email \"你的邮箱\""
+        "python3 --version",
+        "sudo yum update",
+        "sudo apt-get update",
+        "sudo yum install python3",
+        "sudo apt-get install python3",
+        "python --version",
+        "print(\"Hello, World!\")"
       ]
     }
   },

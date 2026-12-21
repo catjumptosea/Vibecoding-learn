@@ -41,6 +41,20 @@ export const Documents: Paths[] = [
       {
         title: 'AI时代下的开发环境',
         href: '/dev-environment',
+        items: [
+          {
+            title: 'Node.js',
+            href: '/node',
+          },
+          {
+            title: 'Python',
+            href: '/python',
+          },
+          {
+            title: '安装 Git',
+            href: '/git',
+          },
+        ],
       },
       {
         title: 'Git基础概念',
