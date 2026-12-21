@@ -20,9 +20,9 @@ export function Sidebar() {
   return (
     <aside
       aria-label="Page navigation"
-      className="sticky top-26 hidden h-screen min-w-57.5 flex-1 flex-col overflow-y-auto md:flex"
+      className="sticky top-26 hidden h-[calc(100vh-8rem)] min-w-57.5 flex-1 flex-col overflow-hidden md:flex"
     >
-      <ScrollArea>
+      <ScrollArea className="h-full">
         <PageMenu />
       </ScrollArea>
     </aside>
