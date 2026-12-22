@@ -4,14 +4,6 @@ description: "掌握安全铁律、环境变量、数据库权限、客户端缓
 keywords: ["安全", "敏感数据", "环境变量", "Supabase", "API额度"]
 ---
 
-<Note title={"⚠️"} type="note">
-
-虽然我们用Cursor写代码，但是一定要掌握基本的一些安全常识。避免自己导致金钱和账单损失！例如数据库连接地址和密码该如何存放？AI平台的密钥应该如何保存在才安全？
-
-比如DeepSeek API。这些服务通常按调用次数或用量收费，需要使用你的 API 密钥访问。如果你的 API 密钥泄漏，任何人都可以盗用你的账号调用 API，可能在短短几个小时内产生数千甚至数万元的账单。
-
-</Note>
-
 ## 前提概念
 
 ### 1\. 安全铁律
@@ -32,39 +24,39 @@ keywords: ["安全", "敏感数据", "环境变量", "Supabase", "API额度"]
 
 - **API 密钥（API Keys）**
 
-- **例如**：OpenAI API Key、阿里云访问密钥、Dify和Coze的密钥。
+  - **例如**：OpenAI API Key、阿里云访问密钥、Dify和Coze的密钥。
 
-- **风险**：
+  - **风险**：
 
-- 他人可能使用你的 API 密钥调用服务，产生高额账单。
+    - 他人可能使用你的 API 密钥调用服务，产生高额账单。
 
-- 可能导致账户停用或服务被滥用。
+    - 可能导致账户停用或服务被滥用。
 
 - **数据库连接信息**
 
-- **例如**：数据库 URL、用户名、密码（如 Supabase、PostgreSQL、MongoDB 等）。
+  - **例如**：数据库 URL、用户名、密码（如 Supabase、PostgreSQL、MongoDB 等）。
 
-- **风险**：
+  - **风险**：
 
-- 数据泄漏，用户隐私暴露。
+    - 数据泄漏，用户隐私暴露。
 
-- 数据库可能被攻击者删除、篡改。
+    - 数据库可能被攻击者删除、篡改。
 
 - **支付相关信息**
 
-- **例如**：Stripe、支付宝、微信支付的密钥、商户密钥。
+  - **例如**：Stripe、支付宝、微信支付的密钥、商户密钥。
 
-- **风险**：
+  - **风险**：
 
-- 攻击者可能利用支付密钥发起虚假支付请求，导致经济损失。
+    - 攻击者可能利用支付密钥发起虚假支付请求，导致经济损失。
 
 - **云服务的凭证信息**
 
-- **例如**：AWS、腾讯云、阿里云的 Access Key 和 Secret Key。
+  - **例如**：AWS、腾讯云、阿里云的 Access Key 和 Secret Key。
 
-- **风险**：
+  - **风险**：
 
-- 攻击者可能控制你的云服务器或资源，产生高额账单或盗取数据。
+    - 攻击者可能控制你的云服务器或资源，产生高额账单或盗取数据。
 
 ### 3\. 如何保护这些敏感信息？
 
@@ -116,7 +108,7 @@ const apiKey = 'sk-你的密钥123'; // 非常危险，谁都能看到！
 
 - 好的做法（使用环境变量）：
 
-你先设置一个环境变量，比如叫做OPENAI_API_KEY：
+你先设置一个环境变量，比如叫做 `OPENAI_API_KEY`：
 
 ```bash
 OPENAI_API_KEY=sk-你的密钥123
@@ -166,7 +158,9 @@ SECRET_API_KEY=你的敏感API密钥
 
 - 不带`NEXT_PUBLIC_`的变量仅用于服务端，前端无法访问。
 
-1. 在 Next.js 应用中访问环境变量：
+<ol start="2">
+<li>在 Next.js 应用中访问环境变量：</li>
+</ol>
 
 ```javascript
 // 前端页面中访问（仅限NEXT_PUBLIC_开头）
@@ -176,7 +170,9 @@ const apiUrl = process.env.NEXT_PUBLIC_EXAMPLE;
 const apiKey = process.env.SECRET_API_KEY;
 ```
 
-1. 部署到 Vercel 等平台时，必须在平台控制台中配置相同名称的环境变量，确保服务端安全读取。
+<ol start="3">
+<li>部署到 Vercel 等平台时，必须在平台控制台中配置相同名称的环境变量，确保服务端安全读取。</li>
+</ol>
 
 ### 3\. Supabase 数据库安全：别让人随便访问
 
@@ -241,7 +237,7 @@ res.setHeader('Set-Cookie', 'token=your_token; HttpOnly; Secure; SameSite=Strict
 
 ### 5\. 设置API使用额度
 
-[openrouter.ai](<https://openrouter.ai/>)
+例如像[https://openrouter.ai](<https://openrouter.ai/>)这些产品，你可以给你的API Keys设置额度，这样你就可以避免即使在遭遇泄露、盗刷的情况下，损失也有一个上限。
 
 ![security](/docs-assets/ffed702ffb70bdbe.png)
 
@@ -249,4 +245,12 @@ res.setHeader('Set-Cookie', 'token=your_token; HttpOnly; Secure; SameSite=Strict
 
 部署前，务必核对以下检查项：
 
-检查项完成 ✓API 密钥没有写在代码中环境变量配置正确（本地+Vercel）GitHub 未上传敏感文件Supabase 已启用并配置 RLS已设置身份认证（Supabase Auth）客户端未存储敏感信息已设置 API 使用额度
+| 检查项 | 完成 |
+| --- | --- |
+| API 密钥没有写在代码中 |  |
+| 环境变量配置正确（本地+Vercel） |  |
+| GitHub 未上传敏感文件 |  |
+| Supabase 已启用并配置 RLS |  |
+| 已设置身份认证（Supabase Auth） |  |
+| 客户端未存储敏感信息 |  |
+| 已设置 API 使用额度 |  |
