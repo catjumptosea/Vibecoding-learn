@@ -4,7 +4,7 @@ description: "认识 API、服务器、数据库和对象存储四个后端核�
 keywords: ["后端", "API", "服务器", "云服务器", "Web服务器", "数据库", "对象存储"]
 ---
 
-## API（应用程序接口）
+## 1. API（应用程序接口）
 
 API (应用程序编程接口)是一组预先定义的规则和工具，让不同的软件程序能够相互通信和交换数据。
 
@@ -32,13 +32,13 @@ API (应用程序编程接口)是一组预先定义的规则和工具，让不�
 
 </Note>
 
-## 服务器（Server）
+## 2. 服务器（Server）
 
 如果我们单独说服务器的时候，一般是指托管前后端代码和数据的远程计算机（硬件），7x24小时响应请求。但是现在其实基本上不会有人购买一台服务器，特别是对于我们教程的读者。
 
 但当我们说到Server的时候，其实有不同的Server的概念，容易混淆的是云服务器和web服务器的概念。并且我也来解释一下我们的web应用程序和这两者之间的关系！
 
-### 1.云服务器（Cloud Server）
+### 2.1 云服务器（Cloud Server）
 
 ![backend](/docs-assets/aa064d20342ffa1e.png)
 
@@ -48,13 +48,13 @@ API (应用程序编程接口)是一组预先定义的规则和工具，让不�
 
 如果购买云服务器之后，你可以简单的理解为：你购买了一台远程的7x24不关机的计算机的一部分计算资源。不用去关心它是什么VM或者容器的概念。
 
-### 2.Web服务器（HTTP Web Server）
+### 2.2 Web服务器（HTTP Web Server）
 
 当我们提到Web服务器的时候，其实是指的安装在服务器上的软件，例如[Nginx](<https://nginx.org/>)这样的软件。他们全程是HTTP Web Server。这类软件最核心的功能是帮助你处理HTTP请求和一些静态的资源，用户发过来的请求会首先经过HTTP Web Server，然后再到我们的应用程序。当然，我们应用程序处理之后的数据也会经过HTTP Web Server再返回给用户。
 
 ![backend](/docs-assets/837ed3b2ad95370b.png)
 
-### 3.Web应用程序
+### 2.3 Web应用程序
 
 理解了前面两个Server之后，我们再来看我们为什么需要云服务器？
 
@@ -62,7 +62,7 @@ API (应用程序编程接口)是一组预先定义的规则和工具，让不�
 
 ![backend](/docs-assets/7ad78a242bfbb0d3.png)
 
-## 数据库（Database）
+## 3. 数据库（Database）
 
 ![backend](/docs-assets/d033a9a17680a38f.png)
 
@@ -74,7 +74,7 @@ API (应用程序编程接口)是一组预先定义的规则和工具，让不�
 
 - **ORM工具**：通过代码操作数据库（如[Prisma](<https://www.prisma.io/>)、[Sequelize](<https://sequelize.org/>)），避免手写SQL。
 
-## 对象存储 (Object Storage)
+## 4. 对象存储 (Object Storage)
 
 ![backend](/docs-assets/5cec57350ec45ac3.png)
 

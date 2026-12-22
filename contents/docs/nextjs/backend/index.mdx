@@ -6,7 +6,7 @@ keywords: ["Next.js", "全栈", "Route Handlers", "数据获取", "REST API"]
 
 ## 1. Next.js作为全栈框架
 
-### 全栈开发简介
+### 1.1 全栈开发简介
 
 Next.js不仅是一个强大的前端框架，它是一个真正的全栈开发框架。这意味着你可以使用同一个项目、同一种语言（JavaScript/TypeScript）来开发网站的前端界面和后端逻辑。
 
@@ -30,7 +30,7 @@ Next.js打破了传统前后端分离的壁垒，让全栈开发变得更加直�
 
 Next.js提供了两种方式来构建API：Pages Router中的API Routes和App Router中的Route Handlers。
 
-### App Router中的Route Handlers
+### 2.1 App Router中的Route Handlers
 
 在App Router结构中，API端点使用Route Handlers，位于app/api/目录：
 
@@ -56,7 +56,7 @@ export async function GET() {
 }
 ```
 
-### 处理不同HTTP方法
+### 2.2 处理不同HTTP方法
 
 Route Handlers可以为不同HTTP方法定义不同的处理函数：
 
@@ -90,7 +90,7 @@ export async function POST(request) {
 }
 ```
 
-### 处理动态路由
+### 2.3 处理动态路由
 
 API也支持动态路由参数，方便处理特定资源：
 
@@ -137,7 +137,7 @@ export async function DELETE(request, { params }) {
 }
 ```
 
-### 请求和响应处理
+### 2.4 请求和响应处理
 
 Next.js使用标准的Request和Response API，方便处理请求：
 
@@ -174,7 +174,7 @@ export async function GET(request) {
 
 Next.js提供了多种数据获取方式，既可以在服务器端也可以在客户端获取数据。
 
-### 服务器组件中的数据获取
+### 3.1 服务器组件中的数据获取
 
 在服务器组件中，你可以直接使用async/await获取数据：
 
@@ -206,7 +206,7 @@ export default async function UsersPage() {
 }
 ```
 
-### 客户端数据获取
+### 3.2 客户端数据获取
 
 对于需要客户端交互的功能，可以使用SWR或React Query库：
 
@@ -267,7 +267,7 @@ export default function SearchComponent() {
 
 下面看一些Next.js后端实际应用场景，让你理解如何在真实项目中使用这些功能。
 
-### 构建REST API
+### 4.1 构建REST API
 
 完整的产品管理API示例：
 
@@ -315,7 +315,7 @@ export async function POST(request) {
 }
 ```
 
-### 文件上传处理
+### 4.2 文件上传处理
 
 处理图片上传的API示例：
 
@@ -359,7 +359,7 @@ export async function POST(request) {
 }
 ```
 
-### 第三方API集成
+### 4.3 第三方API集成
 
 集成外部API的示例，如天气信息：
 

@@ -4,11 +4,11 @@ description: "检查、安装并基础配置 Git，为 AI 编程建立可回退�
 keywords: ["Git", "Homebrew", "开发环境", "安装"]
 ---
 
-### Git 安装与配置
+## 1. Git 安装与配置
 
 ![git install](/docs-assets/00332dd2dcfbc277.png)
 
-#### 什么是Git？
+### 1.1 什么是Git？
 
 <Note title="git官网地址" type="note">
 
@@ -19,7 +19,7 @@ https://git-scm.com/
 [Git](https://git-scm.com/)
 是当今最流行的版本控制系统，尤其在AI辅助开发场景下，Git的作用更加突出。它就像是我们写代码时的"时光机器"，能够记录代码的每一次变更，让我们在AI修改代码出现问题时，随时可以回到之前的版本。
 
-#### 为什么在AI开发中Git尤其重要？
+### 1.2 为什么在AI开发中Git尤其重要？
 
 1. **实验保护**
 
@@ -37,7 +37,7 @@ https://git-scm.com/
 
    1. 帮助理解AI的改动逻辑
 
-#### 检查自己的电脑是否有安装git
+### 1.3 检查自己的电脑是否有安装git
 
 先检查自己的电脑是否默认有git，打开自己的Terminal，输入以下命令
 
@@ -51,9 +51,9 @@ git --version
 
 如果没有git，需要按照下面的操作流程安装git。
 
-#### 安装步骤
+### 1.4 安装步骤
 
-##### Windows系统
+#### 1.4.1 Windows系统
 
 1. 访问Git官网 ([https://git-scm.com](<https://git-scm.com/>))
 
@@ -67,7 +67,7 @@ git --version
 git --version
 ```
 
-##### MacOS系统
+#### 1.4.2 MacOS系统
 
 1. **方式1： 使用包管理器Homebrew安装（推荐）：**
 
@@ -95,7 +95,7 @@ brew --version
 xcode-select --install
 ```
 
-#### 验证安装
+### 1.5 验证安装
 
 完成安装后，可以通过以下命令验证：
 
@@ -103,7 +103,7 @@ xcode-select --install
 git --version
 ```
 
-#### 基础配置
+### 1.6 基础配置
 
 安装完成后，需要进行一些基本配置：
 
@@ -112,7 +112,7 @@ git config --global user.name "你的名字"
 git config --global user.email "你的邮箱"
 ```
 
-#### 注意事项
+### 1.7 注意事项
 
 1. 每次让AI修改重要代码前，确保当前代码已提交
 

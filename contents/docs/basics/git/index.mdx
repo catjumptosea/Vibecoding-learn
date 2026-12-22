@@ -13,9 +13,9 @@ Git是编程中控制版本的最重要的工具，是你AI更改的后悔药，
 
 你可能在学习编程之前不知道什么是Git，但是我相信你一定听过Github。那么我们从Github入手，来了解什么是Git。
 
-## Git和Github的区别
+## 1. Git和Github的区别
 
-### Git
+### 1.1 Git
 
 ![git basics](/docs-assets/5ceff9312a3cf357.png)
 
@@ -35,7 +35,7 @@ Git是编程中控制版本的最重要的工具，是你AI更改的后悔药，
 
 - **使用场景：** 单人开发或团队协作的代码版本管理
 
-### Github
+### 1.2 Github
 
 ![git basics](/docs-assets/41557a36665b1eb3.png)
 
@@ -59,7 +59,7 @@ Git是编程中控制版本的最重要的工具，是你AI更改的后悔药，
 
 - **使用场景：** 团队协作、开源项目、代码分享
 
-## Git常见命令
+## 2. Git常见命令
 
 Git 是一个版本控制系统，帮助你跟踪代码的变化。以下是日常使用的核心命令：
 
@@ -93,11 +93,11 @@ Git 是一个版本控制系统，帮助你跟踪代码的变化。以下是日�
 1\. 你可以完全使用UI，不去了解这些命令的具体含义
 2\. 你也可以像一个极客一样使用这些命令。
 
-## 命令行操作 Git
+## 3. 命令行操作 Git
 
-### 创建和获取仓库
+### 3.1 创建和获取仓库
 
-#### git init：开始一个新项目
+#### 3.1.1 git init：开始一个新项目
 
 ```javascript
 git init
@@ -105,7 +105,7 @@ git init
 
 这会在当前文件夹创建一个新的 Git 仓库。
 
-#### git clone：获取已有项目
+#### 3.1.2 git clone：获取已有项目
 
 ```javascript
 git clone https://github.com/用户名/项目名.git
@@ -113,9 +113,9 @@ git clone https://github.com/用户名/项目名.git
 
 这会下载一个完整的项目副本到你的电脑。
 
-### 日常工作流程
+### 3.2 日常工作流程
 
-#### git status：查看当前状态
+#### 3.2.1 git status：查看当前状态
 
 ```javascript
 git status
@@ -123,7 +123,7 @@ git status
 
 显示哪些文件被修改、暂存或未跟踪。
 
-#### git add：添加暂存区
+#### 3.2.2 git add：添加暂存区
 
 ```javascript
 git add 文件名    # 添加单个文件
@@ -132,7 +132,7 @@ git add .        # 添加所有更改
 
 将文件放入“暂存区”，准备提交。
 
-#### git commit：提交更改
+#### 3.2.3 git commit：提交更改
 
 ```javascript
 git commit -m "描述你做了什么更改"
@@ -140,7 +140,7 @@ git commit -m "描述你做了什么更改"
 
 将暂存区的内容保存为一个新的提交记录。
 
-#### git log：查看提交日志
+#### 3.2.4 git log：查看提交日志
 
 ```javascript
 git log
@@ -148,9 +148,9 @@ git log
 
 查看你所有的提交的日志，会显示你git commit的信息。
 
-### 远程协作
+### 3.3 远程协作
 
-#### git push：上传更改
+#### 3.3.1 git push：上传更改
 
 ```javascript
 git push origin main
@@ -158,7 +158,7 @@ git push origin main
 
 将本地提交推送到远程仓库（例如 GitHub）。
 
-#### git pull：获取更新
+#### 3.3.2 git pull：获取更新
 
 ```javascript
 git pull
@@ -166,9 +166,9 @@ git pull
 
 从远程仓库下载更新并合并到本地。
 
-### 分支管理
+### 3.4 分支管理
 
-#### git branch：分支操作
+#### 3.4.1 git branch：分支操作
 
 ```javascript
 git branch           # 查看分支列表
@@ -176,7 +176,7 @@ git branch 新分支名   # 创建新分支
 git branch -d 分支名  # 删除分支
 ```
 
-#### git checkout：检出与切换
+#### 3.4.2 git checkout：检出与切换
 
 ```javascript
 git checkout 提交ID     # 查看历史版本
@@ -184,29 +184,29 @@ git checkout 分支名      # 切换到某分支（官方不再推荐，但依�
 git checkout -b 新分支名 # 创建并切换到新分支（官方不再推荐，但依然大规模使用）
 ```
 
-#### git switch：现代分支切换（新版Git）
+#### 3.4.3 git switch：现代分支切换（新版Git）
 
 ```javascript
 git switch 分支名       # 切换分支
 git switch -c 新分支名  # 创建并切换到新分支
 ```
 
-#### git merge：合并分支
+#### 3.4.4 git merge：合并分支
 
 ```javascript
 git switch main       # 先切到目标分支
 git merge 特性分支名    # 将特性分支合并到当前分支
 ```
 
-### 退回某个版本
+### 3.5 退回某个版本
 
-#### git reset：退回到某个提交
+#### 3.5.1 git reset：退回到某个提交
 
 ```javascript
 git reset 提交ID
 ```
 
-### 实用小贴士
+### 3.6 实用小贴士
 
 - 使用 `git status` 随时检查工作状态
 
@@ -218,17 +218,17 @@ git reset 提交ID
 
 这些基本命令可以满足大部分日常开发需求，熟练掌握后会让你的开发工作更高效。
 
-## 可视化操作 Git
+## 4. 可视化操作 Git
 
-### 创建和获取仓库
+### 4.1 创建和获取仓库
 
-#### 初始化本地仓库
+#### 4.1.1 初始化本地仓库
 
 ![git cursor](/docs-assets/8eb64a2b1b7463ec.png)
 
 点击「初始化项目」，就可以创建一个git存储库。这样你的整个项目就拥有了版本管理的能力。
 
-#### 初始化远程仓库
+#### 4.1.2 初始化远程仓库
 
 如果你是从github远程获取，那么可以有两个选择：直接Download ZIP，然后初始化仓库复制SSH的仓库源，然后再Cursor中点击「Clone Repo」去复制仓库
 
@@ -236,15 +236,15 @@ git reset 提交ID
 
 ![git cursor](/docs-assets/31dbeff365c6e606.png)
 
-### 日常工作流程
+### 4.2 日常工作流程
 
-#### 查看当前状态
+#### 4.2.1 查看当前状态
 
 在左侧的【更改】，你可以查看当前这个仓库的所有文件修改。
 
 ![git cursor](/docs-assets/a9213f5711e6494e.png)
 
-#### 添加暂存区
+#### 4.2.2 添加暂存区
 
 - 在【更改】下面点击 \+ 号，会把当前的更改放到暂存区
 
@@ -254,27 +254,27 @@ git reset 提交ID
 
 ![git cursor](/docs-assets/45f777e49387bf0c.png)
 
-#### 提交更改
+#### 4.2.3 提交更改
 
 之后你可以输入本次提交的信息，然后点击提交。
 
 ![git cursor](/docs-assets/5640e53777de76c4.png)
 
-### 上传到远程
+### 4.3 上传到远程
 
-#### 在Github新建远程仓库
+#### 4.3.1 在Github新建远程仓库
 
 如果你这个项目没有新建远程仓库，那么你需要新建一个远程仓库，并且复制这个地址。
 
 ![git cursor](/docs-assets/a7cc4599f3d2ce1a.png)
 
-#### 添加远程并地址
+#### 4.3.2 添加远程并地址
 
 点击【远程】-【添加远程存储库】，输入你刚才复制的url和仓库的名称。
 
 ![git cursor](/docs-assets/ce1254feb4d32411.png)
 
-#### 推送到远程
+#### 4.3.3 推送到远程
 
 接下来你可以点击推送，推送到远程。
 
@@ -291,7 +291,7 @@ git config --global user.name "你的名字"git config --global user.email "你�
 
 ![git cursor](/docs-assets/6083e0d99f2fd4c8.png)
 
-### 分支管理
+### 4.4 分支管理
 
 <Note title="为什么要有分支？" type="note">
 
@@ -303,25 +303,25 @@ git config --global user.name "你的名字"git config --global user.email "你�
 
 </Note>
 
-#### 创建分支
+#### 4.4.1 创建分支
 
 点击【分支】-【创建分支】，你就可以创建你的分支名字
 
 ![git cursor](/docs-assets/8c970c51233d5406.png)
 
-#### 切换分支
+#### 4.4.2 切换分支
 
 点击最下面的分支名，可以切换分支。
 
 ![git cursor](/docs-assets/16bf2fc45f9315f5.png)
 
-#### 合并分支
+#### 4.4.3 合并分支
 
 点击【分支】- 【合并分支】，然后推送上线。
 
 ![git cursor](/docs-assets/79267833a036de62.png)
 
-### 退回某个版本
+### 4.5 退回某个版本
 
 如果想使用ui去退回个版本，那么需要下载插件GitLens。
 

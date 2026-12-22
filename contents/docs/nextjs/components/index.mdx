@@ -6,7 +6,7 @@ keywords: ["Next.js", "组件", "服务端组件", "客户端组件", "shadcn/ui
 
 ## 1. 组件基础：构建UI的积木
 
-### 什么是组件？
+### 1.1 什么是组件？
 
 <Note title="" type="note">
 
@@ -20,7 +20,7 @@ keywords: ["Next.js", "组件", "服务端组件", "客户端组件", "shadcn/ui
 
 </Note>
 
-### 组件的基本结构
+### 1.2 组件的基本结构
 
 一个基本的React组件通常长这样：
 
@@ -54,7 +54,7 @@ export default function HomePage() {
 }
 ```
 
-### 组件的优势
+### 1.3 组件的优势
 
 组件带来的主要好处是：
 
@@ -72,7 +72,7 @@ export default function HomePage() {
 
 Next.js 13引入了React的服务器组件，这是理解现代Next.js应用的关键概念。
 
-### 服务端组件 (默认)
+### 2.1 服务端组件 (默认)
 
 在App Router中，所有组件默认都是服务端组件，除非你明确指定它们是客户端组件。
 
@@ -129,7 +129,7 @@ export default async function ProductsPage() {
 }
 ```
 
-### 客户端组件
+### 2.2 客户端组件
 
 要创建客户端组件，需要在文件顶部添加'use client'指令：
 
@@ -177,7 +177,7 @@ export default function Counter() {
 
 - 基于用户事件的UI更新
 
-### 组件组合模式
+### 2.3 组件组合模式
 
 一个常见的模式是：服务端组件获取数据，然后将数据传递给客户端交互组件：
 
@@ -226,7 +226,7 @@ export default async function EditProductPage({ params }) {
 
 ## 3. 组件的创建与使用
 
-### 基础组件开发
+### 3.1 基础组件开发
 
 让我们创建一个基础卡片组件：
 
@@ -259,7 +259,7 @@ export default function Card({ title, description, imageUrl }) {
 }
 ```
 
-### 组件的复用和组合
+### 3.2 组件的复用和组合
 
 组件的强大之处在于可以组合形成更复杂的UI：
 
@@ -287,7 +287,7 @@ export default function CardGrid({ items }) {
 }
 ```
 
-### props和children
+### 3.3 props和children
 
 React组件的两个核心概念：
 
@@ -339,7 +339,7 @@ export default function AboutPage() {
 
 ## 4. 组件的组织与管理
 
-### 组件文件夹结构
+### 4.1 组件文件夹结构
 
 一个合理的组件结构：
 
@@ -373,7 +373,7 @@ my-project/
 
 - 支持团队协作和代码复用
 
-### 组件命名约定
+### 4.2 组件命名约定
 
 良好的命名约定可以使项目更易于理解：
 
@@ -390,7 +390,7 @@ components/products/
 └── ProductFilter.jsx
 ```
 
-### 特定页面组件vs共享组件
+### 4.3 特定页面组件vs共享组件
 
 对于只在特定页面使用的组件，可以将它们放在页面目录中：
 
@@ -408,7 +408,7 @@ app/dashboard/
 
 使用组件库可以大大加速开发，特别是对于设计资源有限的团队。
 
-### shadcn/ui：高度可定制的组件集合
+### 5.1 shadcn/ui：高度可定制的组件集合
 
 [shadcn/ui](<https://ui.shadcn.com/>)是一个非常流行的组件集合，它与Next.js集成得特别好。不同于传统组件库，shadcn/ui允许你将组件代码复制到项目中，完全控制组件的实现和样式。
 
@@ -455,7 +455,7 @@ shadcn/ui的优势：
 
 - 不增加依赖包大小（因为代码直接复制到项目中）
 
-### 其他值得考虑的组件库：
+### 5.2 其他值得考虑的组件库
 
 - **Material-UI (MUI)**：基于Google的Material Design，提供丰富、可定制的组件，适合快速构建现代化的UI。
 [https://mui.com/](<https://mui.com/>)
