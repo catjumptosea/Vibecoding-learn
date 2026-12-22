@@ -37,6 +37,7 @@ async function parseMdx<Frontmatter>(rawMdx: string) {
       parseFrontmatter: true,
       mdxOptions: {
         rehypePlugins: [
+          prefixBasePath,
           preCopy,
           rehypeCodeTitles,
           rehypeKatex,
@@ -179,6 +180,28 @@ export function getPreviousNext(path: string) {
   const next = index < PageRoutes.length - 1 ? PageRoutes[index + 1] : null
 
   return { prev, next }
+}
+
+const prefixBasePath = () => (tree: Node) => {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
+  if (!basePath) return
+
+  visit(tree, 'element', (node: Element) => {
+    const props = node.properties
+    if (!props) return
+
+    if (node.tagName === 'img' && typeof props.src === 'string') {
+      if (props.src.startsWith('/') && !props.src.startsWith('//')) {
+        props.src = `${basePath}${props.src}`
+      }
+    }
+
+    if (node.tagName === 'a' && typeof props.href === 'string') {
+      if (props.href.startsWith('/') && !props.href.startsWith('//')) {
+        props.href = `${basePath}${props.href}`
+      }
+    }
+  })
 }
 
 const preCopy = () => (tree: Node) => {

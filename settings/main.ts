@@ -1,4 +1,5 @@
-export const url = 'https://rubix-documents.vercel.app'
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+export const url = 'https://catjumptosea.github.io/Vibecoding-learn'
 export const siteicon = '/icon.png'
 
 export const gtm = 'GTM-XXXXXXX'

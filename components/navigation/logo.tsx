@@ -1,6 +1,7 @@
 import Image from 'next/image'
 
 import { Link } from '@/lib/transition'
+import { basePath } from '@/settings/main'
 import { Settings } from '@/types/settings'
 
 export function Logo() {
@@ -17,7 +18,7 @@ export function Logo() {
         decoding="async"
         height={34}
         loading="lazy"
-        src={Settings.siteicon}
+        src={`${basePath}${Settings.siteicon}`}
         title={`${Settings.title} main logo`}
         width={34}
       />

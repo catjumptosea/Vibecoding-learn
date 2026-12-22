@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { basePath } from '@/settings/main'
 import { Settings } from '@/types/settings'
 
 export function Footer() {
@@ -32,7 +33,7 @@ export function Footer() {
               aria-label="Rubix Studios logo"
               height={30}
               priority={false}
-              src="/logo.svg"
+              src={`${basePath}/logo.svg`}
               title="Rubix Studios logo"
               width={30}
             />
