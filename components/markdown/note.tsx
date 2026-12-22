@@ -23,7 +23,7 @@ export function Note({ children, title = 'Note', type = 'note' }: NoteProps) {
         noteClassNames
       )}
     >
-      <p className="-mb-3 text-sm font-semibold">{title}:</p>
+      {title ? <p className="-mb-3 text-sm font-semibold">{title}:</p> : null}
       {children}
     </div>
   )
