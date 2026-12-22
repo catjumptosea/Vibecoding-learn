@@ -6,9 +6,8 @@ keywords: ["Cursor", "Rules", "提示词", "User Rules", "Project Rules"]
 
 最后一个章节，我们来讲一下Cursor的规则部分。设定一个优秀的Cursor Rules，能够让你的cursor表现得更为出色，但是也不要对Cursor Rules抱有太多的一个期望。核心还是你的模型能力和开发流程中核心拆解需求.
 
-<Note title={"💡"} type="note">
+<Note title="什么是Cursor Rules?" type="note">
 
-什么是Cursor Rules?
 Cursor 的 rules 功能为 AI 助手提供了一个定制化的 Prompt(提示词)，比如我们可以：
 1. 指定项目的技术栈
 
@@ -24,9 +23,8 @@ Cursor 的 rules 功能为 AI 助手提供了一个定制化的 Prompt(提示词
 
 官方文档：
 
-<Note title={"💡"} type="warning">
+<Note title=".cursorrules" type="warning">
 
-.cursorrules
 之前的很多讲规则的视频里面都有讲到使用.cursorrules 文件。但是cursor官方现在已经不推荐了，并且之后可能会删除。所以不要使用。
 
 </Note>
@@ -104,29 +102,26 @@ Rules规则也是可以用中文描述的，虽然市面上的很多规则都是
 
 ![cursor rules](/docs-assets/45a658927efabc46.png)
 
-<Note title={"💡"} type="note">
+<Note title="Rule Type" type="note">
 
-Rule Type有几个类型可以选择：
-- **Always**
-：Always 规则总被包含在每个交互中，例如聊天或使用 Command+K 快捷键请求时。这意味着无论用户在做什么，AI 都会始终考虑这条规则。
+有几个类型可以选择：
+- **Always**：Always 规则总被包含在每个交互中，例如聊天或使用 Command+K 快捷键请求时。这意味着无论用户在做什么，AI 都会始终考虑这条规则。
 
-- **Auto Attached**
-：Auto Attached 规则会根据某些条件自动附加，通常与当前编辑的文件类型或目录相关。例如，如果你在编辑前端代码，某些规则可能会自动应用。
+- **Auto Attached**：Auto Attached 规则会根据某些条件自动附加，通常与当前编辑的文件类型或目录相关。例如，如果你在编辑前端代码，某些规则可能会自动应用。
 
-- **Agent Requested**
-：Agent Requested 规则由 AI 代理根据需要决定是否附加，可能在 AI 需要额外上下文或指导时使用，比如处理复杂查询时。
+- **Agent Requested**：Agent Requested 规则由 AI 代理根据需要决定是否附加，可能在 AI 需要额外上下文或指导时使用，比如处理复杂查询时。
 
-- **Manual：**Manual 规则只有在用户手动选择时才会应用，适合那些不总是需要的特定规则，用户可以根据情况决定是否使用。
+- **Manual**：Manual 规则只有在用户手动选择时才会应用，适合那些不总是需要的特定规则，用户可以根据情况决定是否使用。
 
 </Note>
 
 ### 2.2 如何找规则？
 
-- **方式1: **可以去这两个网站找自己指定技术相关的技术的一些规则：
+- **方式1**：可以去这两个网站找自己指定技术相关的技术的一些规则：
 
 ![cursor rules](/docs-assets/b016ddfe53cabf9e.png)
 
-- **方式2: 生成规则：**丢入，`package.json`让它生成对应的规则，然后自己填入
+- **方式2：生成规则**：丢入，`package.json`让它生成对应的规则，然后自己填入
 
 ![cursor rules](/docs-assets/141636b2e87895bd.png)
 

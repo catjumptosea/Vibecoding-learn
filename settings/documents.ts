@@ -63,6 +63,24 @@ export const Documents: Paths[] = [
       {
         title: 'AI时代下的前端核心概念',
         href: '/frontend',
+        items: [
+          {
+            title: '什么是前端',
+            href: '/what-is-frontend',
+          },
+          {
+            title: '前端最重要的三个技术',
+            href: '/technologies',
+          },
+          {
+            title: '前端最重要的两个网站',
+            href: '/websites',
+          },
+          {
+            title: '前端的四个概念',
+            href: '/concepts',
+          },
+        ],
       },
       {
         title: 'AI时代下的后端的核心概念',
