@@ -16,6 +16,10 @@ interface PageProps {
 export default async function Pages({ params }: PageProps) {
   const { slug = [] } = await params
   const pathName = slug.join('/')
+  const isParent = PageRoutes.some(({ href }) => href.startsWith(`/${pathName}/`))
+
+  if (isParent) notFound()
+
   const res = await getDocument(pathName)
 
   if (!res) notFound()
@@ -44,6 +48,10 @@ export default async function Pages({ params }: PageProps) {
 export async function generateMetadata({ params }: PageProps) {
   const { slug = [] } = await params
   const pathName = slug.join('/')
+  const isParent = PageRoutes.some(({ href }) => href.startsWith(`/${pathName}/`))
+
+  if (isParent) notFound()
+
   const res = await getDocument(pathName)
 
   if (!res) return null
@@ -85,7 +93,9 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 export function generateStaticParams() {
-  return PageRoutes.filter((item) => item.href).map((item) => ({
+  return PageRoutes.filter(
+    (item) => !PageRoutes.some(({ href }) => href.startsWith(`${item.href}/`))
+  ).map((item) => ({
     slug: item.href.split('/').slice(1),
   }))
 }

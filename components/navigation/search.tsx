@@ -82,7 +82,7 @@ export function Search() {
       const href = doc.href ? `${parentHref}${doc.href}` : ''
 
       return [
-        !doc.noLink && doc.href && (
+        !doc.noLink && !doc.items?.length && doc.href && (
           <DialogClose asChild key={href}>
             <Anchor
               className={cn(

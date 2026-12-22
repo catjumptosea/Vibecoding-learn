@@ -3,7 +3,6 @@ import { usePathname } from 'next/navigation'
 import { LuChevronDown, LuChevronRight } from 'react-icons/lu'
 
 import { Anchor } from '@/components/anchor'
-import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { SheetClose } from '@/components/ui/sheet'
 import { type Paths } from '@/lib/pageroutes'
@@ -47,20 +46,28 @@ export function SubLink(props: Paths & { level: number; isSheet: boolean }) {
     return <div className="flex flex-col text-sm">{titleOrLink}</div>
   }
 
+  const content = (
+    <>
+      <span className="font-bold text-primary sm:text-sm">{title}</span>
+      {!isOpen ? (
+        <LuChevronRight className="ml-auto h-[0.9rem] w-[0.9rem]" />
+      ) : (
+        <LuChevronDown className="ml-auto h-[0.9rem] w-[0.9rem]" />
+      )}
+    </>
+  )
+
   return (
     <div className="flex w-full flex-col gap-1">
       <Collapsible onOpenChange={setIsOpen} open={isOpen}>
         <div className="mr-3 flex items-center gap-2 text-sm">
-          {titleOrLink}
           <CollapsibleTrigger asChild>
-            <Button className="ml-auto h-6 w-6" size="icon" variant="link">
-              {!isOpen ? (
-                <LuChevronRight className="h-[0.9rem] w-[0.9rem]" />
-              ) : (
-                <LuChevronDown className="h-[0.9rem] w-[0.9rem]" />
-              )}
-              <span className="sr-only">Toggle</span>
-            </Button>
+            <button
+              className="flex w-full cursor-pointer items-center gap-2 text-left"
+              type="button"
+            >
+              {content}
+            </button>
           </CollapsibleTrigger>
         </div>
         <CollapsibleContent className="CollapsibleContent">

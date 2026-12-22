@@ -1,11 +1,13 @@
 import { type ReactNode } from 'react'
-import { ThemeProvider } from 'next-themes'
 
 import { ViewTransitions } from '@/lib/transition'
+import { ThemeProvider } from '@/providers/theme-provider'
+import { ThemeScript } from '@/providers/theme-script'
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider>
+      <ThemeScript />
       <ViewTransitions>{children}</ViewTransitions>
     </ThemeProvider>
   )

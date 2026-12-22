@@ -76,10 +76,10 @@ export function helperSearch(
   if (isRoute(node)) {
     const nextLink = `${prefix}${node.href}`
 
-    const titleMatch = node.title.toLowerCase().includes(lowerQuery)
+    const titleMatch = !node.items?.length && node.title.toLowerCase().includes(lowerQuery)
     const titleDistance = memoizedSearchMatch(lowerQuery, node.title.toLowerCase())
 
-    if (titleMatch || titleDistance <= 2) {
+    if (titleMatch || (!node.items?.length && titleDistance <= 2)) {
       res.push({ ...node, items: undefined, href: nextLink })
       parentHas = true
     }
