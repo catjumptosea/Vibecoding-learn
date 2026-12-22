@@ -6,7 +6,7 @@ keywords: ["安全", "敏感数据", "环境变量", "Supabase", "API额度"]
 
 ## 前提概念
 
-### 1\. 安全铁律
+### 1. 安全铁律
 
 记住一条安全铁律： 所有的敏感数据都不能放在前端！都要写在后端，并且通过环境变量引入。
 
@@ -20,7 +20,7 @@ keywords: ["安全", "敏感数据", "环境变量", "Supabase", "API额度"]
 
 1. iOS或者浏览器插件
 
-### 2\. 什么是敏感数据？
+### 2. 什么是敏感数据？
 
 - **API 密钥（API Keys）**
 
@@ -58,7 +58,7 @@ keywords: ["安全", "敏感数据", "环境变量", "Supabase", "API额度"]
 
     - 攻击者可能控制你的云服务器或资源，产生高额账单或盗取数据。
 
-### 3\. 如何保护这些敏感信息？
+### 3. 如何保护这些敏感信息？
 
 你可以采取以下措施，确保敏感信息的安全：
 
@@ -70,7 +70,7 @@ keywords: ["安全", "敏感数据", "环境变量", "Supabase", "API额度"]
 
 ## 最佳实践
 
-### 1\. 使用环境变量
+### 1. 使用环境变量
 
 #### 1.1 什么是环境变量
 
@@ -143,7 +143,7 @@ const apiKey = process.env.OPENAI_API_KEY; // 安全地引用环境变量
 
 </Note>
 
-### 2\. Next.js 中安全存储环境变量
+### 2. Next.js 中安全存储环境变量
 
 Next.js 内置支持环境变量，推荐的做法如下：
 
@@ -174,7 +174,7 @@ const apiKey = process.env.SECRET_API_KEY;
 <li>部署到 Vercel 等平台时，必须在平台控制台中配置相同名称的环境变量，确保服务端安全读取。</li>
 </ol>
 
-### 3\. Supabase 数据库安全：别让人随便访问
+### 3. Supabase 数据库安全：别让人随便访问
 
 使用 Supabase 时，默认的表权限并非完全安全。你需要主动配置权限：
 
@@ -193,7 +193,7 @@ CREATE POLICY "User can access own data"
 ON your_table FOR SELECT USING (auth.uid() = user_id);
 ```
 
-### 4\. 客户端缓存风险：小心你的浏览器
+### 4. 客户端缓存风险：小心你的浏览器
 
 - 不要在浏览器的 `localStorage` 中保存敏感数据（如 用户密码、用户完整隐私信息）。
 
@@ -235,7 +235,7 @@ localStorage.setItem('paymentInfo', JSON.stringify({
 res.setHeader('Set-Cookie', 'token=your_token; HttpOnly; Secure; SameSite=Strict; Path=/');
 ```
 
-### 5\. 设置API使用额度
+### 5. 设置API使用额度
 
 例如像[https://openrouter.ai](<https://openrouter.ai/>)这些产品，你可以给你的API Keys设置额度，这样你就可以避免即使在遭遇泄露、盗刷的情况下，损失也有一个上限。
 

@@ -2,7 +2,6 @@ import { type Paths } from '@/lib/pageroutes'
 
 export const Documents: Paths[] = [
   {
-    heading: '开篇',
     title: '引言',
     href: '/introduction',
   },

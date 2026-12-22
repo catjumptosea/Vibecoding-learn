@@ -4,7 +4,7 @@ description: "熟悉 Next.js 目录约定、文件系统路由、页面导航、
 keywords: ["Next.js", "App Router", "目录结构", "文件系统路由", "动态路由"]
 ---
 
-## 1\. Next.js的基本目录结构
+## 1. Next.js的基本目录结构
 
 Next.js提供了两种组织项目的方式：App Router（app/目录）和Pages Router（pages/目录）。从Next.js 13开始，App Router是官方推荐的新方式，本章将主要介绍这种模式。
 
@@ -52,7 +52,7 @@ my-nextjs-project/
 
 对于新项目，建议使用App Router（app/目录）结构，它提供了更好的性能和更丰富的功能。
 
-## 2\. 文件系统路由：自动URL映射
+## 2. 文件系统路由：自动URL映射
 
 Next.js的一个核心特点是文件系统路由。这意味着你的项目文件结构直接决定了网站的URL路径，不需要额外的路由配置。
 
@@ -112,7 +112,7 @@ app/
         └── page.tsx # 博客文章页 (/blog/article-1)
 ```
 
-## 3\. 创建页面和页面导航
+## 3. 创建页面和页面导航
 
 ### 创建基本页面
 
@@ -222,7 +222,7 @@ export default function RootLayout({ children }) {
 }
 ```
 
-## 4\. 静态资源管理
+## 4. 静态资源管理
 
 Next.js的public目录用于存放静态资源，如图片、字体、图标等，这些文件可以直接通过URL路径访问。
 
@@ -275,7 +275,7 @@ next/image组件相比普通&lt;img&gt;标签有许多优势：
 
 - **网站清单**：`public/manifest.json`（用于PWA）
 
-## 5\. 高级路由特性
+## 5. 高级路由特性
 
 ### 动态路由
 
