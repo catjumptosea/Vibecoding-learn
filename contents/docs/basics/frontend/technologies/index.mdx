@@ -1,0 +1,114 @@
+---
+title: "前端最重要的三个技术"
+description: "认识前端三大核心技术：HTML、CSS 与 JavaScript，理解各自的作用和示例。"
+keywords: ["前端", "HTML", "CSS", "JavaScript"]
+---
+
+在前端开发中，有三项基础技术是每个开发者必须掌握的：HTML、CSS和JavaScript。它们分别承担着不同的角色，协同构成了现代前端开发的核心。虽然目前AI可以很方便地帮我们编写代码，但是你最起码得清楚它们分别是什么！
+
+## HTML— 网站的骨架
+
+HTML（超文本标记语言，HyperText Markup Language）负责定义网页的基本结构和内容。你可以把 HTML 想象成是网页的“骨架”，它提供了所有内容的基本框架，比如文本、图片、链接、按钮等。
+
+- **基本概念**： 使用各种标签（如 `<h1>`、`<p>`、`<div>`、`<a>`、`<img>` 等）来描述网页的不同部分。
+
+- **主要作用**： 定义网页所有的元素和结构，帮助浏览器解析并显示页面内容。
+
+- **示例**：
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <title>我的第一个网页</title>
+  </head>
+  <body>
+    <h1>欢迎来到我的网站</h1>
+    <p>这里是一个简单的HTML示例。</p>
+  </body>
+</html>
+```
+
+## CSS — 让网页更美观
+
+CSS（层叠样式表，Cascading Style Sheets）主要用于为HTML结构添加样式。可以把 CSS 看作是给网页搭配衣服，它使得静态的HTML内容变得美观和有吸引力，同时也负责页面的布局和响应式设计。
+
+- **基本概念**： 通过选择器（如标签选择器、类选择器、ID选择器）为HTML中的元素设置颜色、字体、间距、布局以及动画效果等一系列样式，CSS的代码写在`<``style``>` 标签中。
+
+- **主要作用**： 美化网页，让网站在各种设备上都能呈现一致而吸引人的视觉效果。
+
+- **示例**：
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <title>美化网页的示例</title>
+    <style>
+      body {
+        background-color: #f5f5f5;
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      h1 {
+        color: #333;
+      }
+      p {
+        color: #666;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>欢迎来到我的网站</h1>
+    <p>这是一个使用CSS美化的网页示例。</p>
+  </body>
+</html>
+```
+
+## JavaScript — 给网页加上交互
+
+JavaScript 是一门编程语言，它使得网页具备交互性和动态效果。通过 JavaScript，能够响应用户点击、输入、滚动等行为，使网页不再是静态的，而是充满生命力和互动性。
+
+- **基本概念**： JavaScript 是一门功能强大的脚本语言，支持变量、函数、条件语句、循环以及各种数据结构和编程范式。JavaScript的代码写在`<script>`标签中。
+
+- **主要作用**： 提供动态效果和交互功能，如表单校验、数据实时加载、动画效果等，以及与后端服务器交互数据。
+
+- **示例**：
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <title>动态网页示例</title>
+  </head>
+  <body>
+    <button id="myButton">点击我</button>
+    <script>
+      document.getElementById('myButton').addEventListener('click', function() {
+        alert('按钮被点击了！');
+      });
+    </script>
+  </body>
+</html>
+```
+
+<Note title="扩展说明" type="note">
+
+除了在浏览器中运行外，借助 Node.js，JavaScript 还可以用于后端开发，实现全栈 JavaScript 开发。所以从理论上来说，学习了JavaScript，你可以不用学习其他编程语言了。
+![frontend](/docs-assets/62ff69fa21ce5b61.png)
+
+</Note>
+
+<Note title="小结" type="success">
+
+- **HTML** 提供了网页的结构和基础内容，相当于建筑的框架。
+
+- **CSS** 负责网页的外观和样式，使内容呈现得更加美观动人。
+
+- **JavaScript** 为网页添加动态行为和交互功能，也是前端必备的编程语言
+
+</Note>
