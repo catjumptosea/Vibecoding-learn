@@ -85,6 +85,20 @@ export const Documents: Paths[] = [
       {
         title: 'AI时代下的后端的核心概念',
         href: '/backend',
+        items: [
+          {
+            title: '什么是后端',
+            href: '/what-is-backend',
+          },
+          {
+            title: '后端的四个概念',
+            href: '/concepts',
+          },
+          {
+            title: 'AI时代的后端实践',
+            href: '/best-practices',
+          },
+        ],
       },
       {
         title: 'AI编程中的安全',

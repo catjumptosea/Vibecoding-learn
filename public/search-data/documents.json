@@ -1,31 +1,26 @@
 [
   {
-    "slug": "/basics/backend",
-    "title": "AI时代下的后端核心概念",
-    "description": "认识后端、API、服务器、数据库、对象存储，以及前后端一体化的最佳实践。",
-    "content": "## 什么是后端？\n\n#### 后端的概念\n\n![backend](/docs-assets/59b5f4862a9630be.png)\n\n后端是用户看不见的应用“幕后引擎”，负责处理业务逻辑、数据存储、安全验证及资源调度。简单来说，后端是支撑前端运行的“大脑”和“数据库”，确保用户的请求能被正确处理并返回结果。前端：关注用户界面与交互（浏览器、小程序中运行）。后端：关注数据处理、数据存储、安全性和业务逻辑（服务器上运行）。协作关系：前端通过API调用后端服务，后端返回JSON/XML格式数据供前端展示。\n\n### 后端的编程语言？\n\n后端的编程语言相比前端只有JavaScript来说要丰富很多，例如Python、Java、Golang、PHP、C#等。\n\n但是对于新手而言，特别是AI时代学习开发，那么我只推荐学习两个编程语言：JavaScript和Python。\n\n如果只推荐一个，那就一定是JavaScript。\n\n#### JavaScript (Node.js)\n\n![backend](/docs-assets/3e6b7d6a6a9a2e4d.png)\n\n* **特点**：基于事件驱动的异步编程，适合高并发场景，可复用前端的JavaScript的工具。\n\n* **应用场景**：实时应用（聊天室）、API 服务、微服务。\n\n* **常用框架**：\n\n* [Express.js](https://expressjs.com/)：轻量灵活，生态丰富。\n\n* [NestJS](https://nestjs.com/)：企业级框架，支持 TypeScript 和模块化开发。\n\n* [Koa.js](https://koajs.com/)：更现代的 Express 替代品。\n\n#### Python\n\n![backend](/docs-assets/9179d6a5435bd0f7.png)\n\n* **特点**：语法简洁易读，适合快速开发，拥有丰富的库和框架。\n\n* **应用场景**：Web 开发、数据分析、人工智能、自动化脚本。\n\n* **常用框架**：\n\n* [Django](https://www.djangoproject.com/)：全功能 Web 框架（适合中大型项目）。\n\n* [Flask](https://flask.palletsprojects.com/en/stable/)：轻量级框架（适合小型项目或 API 开发）。\n\n* [FastAPI](https://fastapi.tiangolo.com/)：高性能 API 框架（支持异步编程）。\n\n## 新手需要掌握的4个后端概念\n\n### API（应用程序接口）\n\nAPI (应用程序编程接口)是一组预先定义的规则和工具，让不同的软件程序能够相互通信和交换数据。\n\n打个比方:\n\n* API就像餐厅的服务员 - 你(客户端)不需要直接跑到厨房(服务器)去点菜和取餐，而是通过服务员(API)来传达你的需求和获取结果\n\n* 或者可以把它想象成插座 - 你不需要了解电力是如何产生和传输的,只要遵循插座的规格(API规则)就能使用电力\n\n[高德开放平台](https://lbs.amap.com/)\n\n![backend](/docs-assets/24f1f96543208746.png)\n\n[API相关的调用文档](https://api-docs.deepseek.com/zh-cn/%E8%BF%98%E6%9C%89%E7%8E%B0%E5%9C%A8%E7%9A%84%E5%90%84%E4%B8%AA%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%83%BD%E6%98%AF%E6%9C%89%E6%8F%90%E4%BE%9Bapi%E8%B0%83%E7%94%A8%E7%9A%84%E3%80%82)\n\n![backend](/docs-assets/ad0858af9c8c8e55.png)\n\n### 服务器（Server）\n\n如果我们单独说服务器的时候，一般是指托管前后端代码和数据的远程计算机（硬件），7x24小时响应请求。但是现在其实基本上不会有人购买一台服务器，特别是对于我们教程的读者。\n\n但当我们说到Server的时候，其实有不同的Server的概念，容易混淆的是云服务器和web服务器的概念。并且我也来解释一下我们的web应用程序和这两者之间的关系！\n\n#### 1.云服务器（Cloud Server）\n\n![backend](/docs-assets/aa064d20342ffa1e.png)\n\n[阿里云](https://cn.aliyun.com/)\n\n![backend](/docs-assets/c71b8294bafdebd5.png)\n\n如果购买云服务器之后，你可以简单的理解为：你购买了一台远程的7x24不关机的计算机的一部分计算资源。不用去关心它是什么VM或者容器的概念。\n\n#### 2.Web服务器（HTTP Web Server）\n\n[Nginx](https://nginx.org/)\n\n![backend](/docs-assets/837ed3b2ad95370b.png)\n\n#### 3.Web应用程序\n\n理解了前面两个Server之后，我们再来看我们为什么需要云服务器？\n\n因为我们需要一台服务器来托管我们的Web应用程序。通过下面这张图你就能够理解云服务器、Web服务器和我们的Web应用程序之间的关系了。\n\n![backend](/docs-assets/7ad78a242bfbb0d3.png)\n\n### 数据库（Database）\n\n![backend](/docs-assets/d033a9a17680a38f.png)\n\n我相信数据库的概念，大家或多或少都能理解。\n\n如果你实在没有接触过数据库，那你可以理解为这是在服务器上放的Excel表，这些表中保存了你项目的所有数据。当你需要数据的时候，你的应用程序会从这个Excel表上获取数据。\n\n* **数据库两大分类**：关系型数据库和NoSQL数据库\n\n* **ORM工具**：通过代码操作数据库（如[Prisma](https://www.prisma.io/)、[Sequelize](https://sequelize.org/)），避免手写SQL。\n\n### 对象存储 (Object Storage)\n\n![backend](/docs-assets/5cec57350ec45ac3.png)\n\n是的，对象存储就是用来解决这两个问题的！\n\n我们平时上传的照片和视频一般都是放在对象存储里面的。一旦放在对象存储里面，它就能够通过链接进行访问。照片和视频这种大文件我们都不会用数据库存储，而是一般会在数据库里面存储对象存储返回的链接url地址。\n\n## AI 时代新手开发后端的最佳实践\n\n### 1. 快速构建后端基础服务\n\n![backend](/docs-assets/4278e4e484ca5d2a.png)\n\n[Supabase](https://supabase.com/)\n\n* **零运维**：无需搭建复杂服务器环境，后台服务由云厂商自动管理。\n\n* **极速集成**：通过 SDK 和 API 调用，可以迅速实现用户系统、实时数据同步和文件存储。\n\n* **扩展灵活**：随着项目增长，可以逐步定制或迁移部分服务（例如从云数据库迁移到更专业的数据库服务）。\n\n### 2. 前后端一体化开发\n\n![backend](/docs-assets/12a806253e6bc91b.png)\n\n[Next.js](https://nextjs.org/)\n\n* **全栈开发**：这两个框架均支持服务端渲染（SSR）和 API 路由，可以在同一项目中同时处理前端页面和后端 API。这样你只需要部署一个服务就好！\n\n* **快速迭代**：借助一体化的代码库，前后端数据交互更直接、调试更方便，开发周期显著缩短。\n\n* **丰富生态**：内置的模块化思想和中间件机制，帮助你轻松集成状态管理、国际化、多语言以及 SEO 优化等功能。\n\n* **AI友好**：因为你的前后端都是在一套代码里，这样AI能够更好地理解项目和数据类型。 Ai生成的代码质量会更高。\n\n### 3. 无需自购服务器，轻松部署\n\n![backend](/docs-assets/ba3a92d41e5fdf59.png)\n\n[Vercel](https://vercel.com/)\n\n* **Serverless 部署**：自动管理服务器资源，无需手动配置和维护服务器，减少运维负担与成本。\n\n* **自动化集成**：支持与 Git 仓库集成，每次代码提交后自动触发构建和部署。\n\n* **弹性伸缩**：根据流量实现自动扩容或缩容，确保应用在高并发下依旧响应迅速。\n\n* **全球 CDN 加速**：边缘节点部署，让用户在不同地区都能迅速访问你的应用。\n\n<Note title=\"后端的安全性\" type=\"danger\">\n  最后我需要强调一下后端的安全性。后端安全性是确保系统不被攻击、数据不被泄露的核心保障。即使前端有基础防护（如输入校验），真正的安全防线必须由后端构建。如果你是通过AI编程的新手最起码要确保：\n\n  1. **敏感信息保护**：API Key、密钥与凭证一定是放在后端，泄露可能会再造成财产损失。\n\n  2. **数据泄露**：尽量不要去手写SQL，而是使用ORM框架或者数据库服务商提供的sdk，他们会自动转义危险字符\n\n  3. **支付逻辑**：如果你的后端具有支付的逻辑，如果是AI写的，那么最好找相关有经验的程序员看一下。如果有漏洞也可能造成财产损失！\n</Note>\n",
+    "slug": "/basics/backend/best-practices",
+    "title": "AI时代的后端实践",
+    "description": "掌握 AI 时代新手开发后端的三种实践方式：快速构建基础服务、前后端一体化开发与 Serverless 部署。",
+    "content": "## 1. 快速构建后端基础服务\n\n![backend](/docs-assets/4278e4e484ca5d2a.png)\n\n对于新手而言，强烈建议你使用[Supabase](https://supabase.com/)、[Cloudbase](https://tcb.cloud.tencent.com/)这些PaaS产品。这些产品提供“一站式”后端解决方案，涵盖用户认证、数据库、数据存储以及云函数等功能。\n\n* **零运维**：无需搭建复杂服务器环境，后台服务由云厂商自动管理。\n\n* **极速集成**：通过 SDK 和 API 调用，可以迅速实现用户系统、实时数据同步和文件存储。\n\n* **扩展灵活**：随着项目增长，可以逐步定制或迁移部分服务（例如从云数据库迁移到更专业的数据库服务）。\n\n## 2. 前后端一体化开发\n\n![backend](/docs-assets/12a806253e6bc91b.png)\n\n选择 [Next.js](https://nextjs.org/) 或 [Nuxt.js](https://nuxt.com/)\n\n* **全栈开发**：这两个框架均支持服务端渲染（SSR）和 API 路由，可以在同一项目中同时处理前端页面和后端 API。这样你只需要部署一个服务就好！\n\n* **快速迭代**：借助一体化的代码库，前后端数据交互更直接、调试更方便，开发周期显著缩短。\n\n* **丰富生态**：内置的模块化思想和中间件机制，帮助你轻松集成状态管理、国际化、多语言以及 SEO 优化等功能。\n\n* **AI友好**：因为你的前后端都是在一套代码里，这样AI能够更好地理解项目和数据类型。 Ai生成的代码质量会更高。\n\n## 3. 无需自购服务器，轻松部署\n\n![backend](/docs-assets/ba3a92d41e5fdf59.png)\n\n部署平台：[Vercel](https://vercel.com/) / [Zeabur](https://zeabur.com/)\n\n* **Serverless 部署**：自动管理服务器资源，无需手动配置和维护服务器，减少运维负担与成本。\n\n* **自动化集成**：支持与 Git 仓库集成，每次代码提交后自动触发构建和部署。\n\n* **弹性伸缩**：根据流量实现自动扩容或缩容，确保应用在高并发下依旧响应迅速。\n\n* **全球 CDN 加速**：边缘节点部署，让用户在不同地区都能迅速访问你的应用。\n\n<Note title=\"后端的安全性\" type=\"danger\">\n  最后我需要强调一下后端的安全性。后端安全性是确保系统不被攻击、数据不被泄露的核心保障。即使前端有基础防护（如输入校验），真正的安全防线必须由后端构建。如果你是通过AI编程的新手最起码要确保：\n\n  1. **敏感信息保护**：API Key、密钥与凭证一定是放在后端，泄露可能会再造成财产损失。\n\n  2. **数据泄露**：尽量不要去手写SQL，而是使用ORM框架或者数据库服务商提供的sdk，他们会自动转义危险字符\n\n  3. **支付逻辑**：如果你的后端具有支付的逻辑，如果是AI写的，那么最好找相关有经验的程序员看一下。如果有漏洞也可能造成财产损失！\n</Note>\n",
     "_searchMeta": {
-      "cleanContent": "backend api json xml javascript python java golang php c ai javascript python javascript javascript node js backend javascript api express js nestjs typescript koa js express python backend web django web flask api fastapi api 4 api api : api - api - api backend api backend server 7x24 server server web web 1 cloud server backend backend 7x24 vm 2 web http web server nginx backend 3 web server web web web backend database backend excel excel nosql orm prisma sequelize sql object storage backend url ai backend supabase sdk api backend next js ssr api api seo ai ai ai backend vercel serverless git cdn ai api key sql orm sdk ai",
+      "cleanContent": "backend supabase cloudbase paas sdk api backend next js nuxt js ssr api api seo ai ai ai backend vercel zeabur serverless git cdn ai api key sql orm sdk ai",
       "headings": [
-        "什么是后端？",
-        "新手需要掌握的4个后端概念",
-        "AI 时代新手开发后端的最佳实践"
+        "1. 快速构建后端基础服务",
+        "2. 前后端一体化开发",
+        "3. 无需自购服务器，轻松部署"
       ],
       "keywords": [
         "后端",
-        "API",
-        "服务器",
-        "数据库",
-        "对象存储",
         "Supabase",
-        "什么是后端？",
-        "新手需要掌握的4个后端概念",
-        "AI 时代新手开发后端的最佳实践",
-        "特点",
-        "应用场景",
-        "常用框架",
-        "数据库两大分类",
-        "ORM工具",
+        "Next.js",
+        "Vercel",
+        "Serverless",
+        "最佳实践",
+        "1. 快速构建后端基础服务",
+        "2. 前后端一体化开发",
+        "3. 无需自购服务器，轻松部署",
         "零运维",
         "极速集成",
         "扩展灵活",
@@ -40,6 +35,91 @@
         "敏感信息保护",
         "数据泄露",
         "支付逻辑"
+      ]
+    }
+  },
+  {
+    "slug": "/basics/backend/concepts",
+    "title": "后端的四个概念",
+    "description": "认识 API、服务器、数据库和对象存储四个后端核心概念，理解它们在应用中的作用。",
+    "content": "## API（应用程序接口）\n\nAPI (应用程序编程接口)是一组预先定义的规则和工具，让不同的软件程序能够相互通信和交换数据。\n\n打个比方:\n\n* API就像餐厅的服务员 - 你(客户端)不需要直接跑到厨房(服务器)去点菜和取餐，而是通过服务员(API)来传达你的需求和获取结果\n\n* 或者可以把它想象成插座 - 你不需要了解电力是如何产生和传输的,只要遵循插座的规格(API规则)就能使用电力\n\n例如你想开发一个天气的应用，那么就可以去[高德开放平台](https://lbs.amap.com/)上注册一个开发者账号，调用[高德开放平台](https://lbs.amap.com/)提供的[天气查询API](https://lbs.amap.com/api/webservice/guide/api/weatherinfo)，你就直接拥有了获取天气查询的能力了！\n\n![backend](/docs-assets/24f1f96543208746.png)\n\n还有现在的各个大模型都是有提供API调用的，例如DeepSeek开放平台就提供了[API相关的调用文档](https://api-docs.deepseek.com/zh-cn/%E8%BF%98%E6%9C%89%E7%8E%B0%E5%9C%A8%E7%9A%84%E5%90%84%E4%B8%AA%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%83%BD%E6%98%AF%E6%9C%89%E6%8F%90%E4%BE%9Bapi%E8%B0%83%E7%94%A8%E7%9A%84%E3%80%82)。\n\n![backend](/docs-assets/ad0858af9c8c8e55.png)\n\n## 服务器（Server）\n\n如果我们单独说服务器的时候，一般是指托管前后端代码和数据的远程计算机（硬件），7x24小时响应请求。但是现在其实基本上不会有人购买一台服务器，特别是对于我们教程的读者。\n\n但当我们说到Server的时候，其实有不同的Server的概念，容易混淆的是云服务器和web服务器的概念。并且我也来解释一下我们的web应用程序和这两者之间的关系！\n\n### 1.云服务器（Cloud Server）\n\n![backend](/docs-assets/aa064d20342ffa1e.png)\n\n当我们现在说买一台服务器的时候，99%的场景是指去阿里云或者腾讯云上购买一台云服务器，也就是Cloud server的概念（图片是阿里云的海外官网，为了让大家看到Cloud Server）。让我们切到国内版本的[阿里云](https://cn.aliyun.com/)可能大家看得更清楚，这边我们其实有非常多的服务器可以选择，那对于我们来说，大部分场景只要选择轻量应用服务器即可。\n\n![backend](/docs-assets/c71b8294bafdebd5.png)\n\n如果购买云服务器之后，你可以简单的理解为：你购买了一台远程的7x24不关机的计算机的一部分计算资源。不用去关心它是什么VM或者容器的概念。\n\n### 2.Web服务器（HTTP Web Server）\n\n当我们提到Web服务器的时候，其实是指的安装在服务器上的软件，例如[Nginx](https://nginx.org/)这样的软件。他们全程是HTTP Web Server。这类软件最核心的功能是帮助你处理HTTP请求和一些静态的资源，用户发过来的请求会首先经过HTTP Web Server，然后再到我们的应用程序。当然，我们应用程序处理之后的数据也会经过HTTP Web Server再返回给用户。\n\n![backend](/docs-assets/837ed3b2ad95370b.png)\n\n### 3.Web应用程序\n\n理解了前面两个Server之后，我们再来看我们为什么需要云服务器？\n\n因为我们需要一台服务器来托管我们的Web应用程序。通过下面这张图你就能够理解云服务器、Web服务器和我们的Web应用程序之间的关系了。\n\n![backend](/docs-assets/7ad78a242bfbb0d3.png)\n\n## 数据库（Database）\n\n![backend](/docs-assets/d033a9a17680a38f.png)\n\n我相信数据库的概念，大家或多或少都能理解。\n\n如果你实在没有接触过数据库，那你可以理解为这是在服务器上放的Excel表，这些表中保存了你项目的所有数据。当你需要数据的时候，你的应用程序会从这个Excel表上获取数据。\n\n* **数据库两大分类**：关系型数据库和NoSQL数据库\n\n* **ORM工具**：通过代码操作数据库（如[Prisma](https://www.prisma.io/)、[Sequelize](https://sequelize.org/)），避免手写SQL。\n\n## 对象存储 (Object Storage)\n\n![backend](/docs-assets/5cec57350ec45ac3.png)\n\n是的，对象存储就是用来解决这两个问题的！\n\n我们平时上传的照片和视频一般都是放在对象存储里面的。一旦放在对象存储里面，它就能够通过链接进行访问。照片和视频这种大文件我们都不会用数据库存储，而是一般会在数据库里面存储对象存储返回的链接url地址。\n",
+    "_searchMeta": {
+      "cleanContent": "api api : api - api - api api backend api deepseek api backend server 7x24 server server web web 1 cloud server backend 99 cloud server cloud server backend 7x24 vm 2 web http web server web nginx http web server http http web server http web server backend 3 web server web web web backend database backend excel excel nosql orm prisma sequelize sql object storage backend url",
+      "headings": [
+        "API（应用程序接口）",
+        "服务器（Server）",
+        "数据库（Database）",
+        "对象存储 (Object Storage)"
+      ],
+      "keywords": [
+        "后端",
+        "API",
+        "服务器",
+        "云服务器",
+        "Web服务器",
+        "数据库",
+        "对象存储",
+        "API（应用程序接口）",
+        "服务器（Server）",
+        "数据库（Database）",
+        "对象存储 (Object Storage)",
+        "数据库两大分类",
+        "ORM工具"
+      ]
+    }
+  },
+  {
+    "slug": "/basics/backend",
+    "title": "AI时代下的后端核心概念",
+    "description": "认识后端、API、服务器、数据库、对象存储，以及前后端一体化的最佳实践。",
+    "content": "## 本章导读\n\n本章围绕三个主题建立后端核心概念：先弄清楚什么是后端以及该学哪些编程语言，再认识 API、服务器、数据库和对象存储这四个基础概念，最后了解 AI 时代的后端实践。\n\n## 什么是后端\n\n* 理解后端作为应用“幕后引擎”的职责，以及前后端如何协作\n* 了解后端常见的编程语言，明确新手优先学习 JavaScript 与 Python\n\n## 后端的四个概念\n\n* 认识 API、服务器、数据库与对象存储各自的作用\n* 区分云服务器、Web 服务器与 Web 应用程序\n\n## AI时代的后端实践\n\n* 借助 Supabase 等平台快速构建后端基础服务\n* 选择前后端一体化开发与 Serverless 部署，降低运维成本\n",
+    "_searchMeta": {
+      "cleanContent": "api ai javascript python api web web ai supabase serverless",
+      "headings": [
+        "本章导读",
+        "什么是后端",
+        "后端的四个概念",
+        "AI时代的后端实践"
+      ],
+      "keywords": [
+        "后端",
+        "API",
+        "服务器",
+        "数据库",
+        "对象存储",
+        "Supabase",
+        "本章导读",
+        "什么是后端",
+        "后端的四个概念",
+        "AI时代的后端实践"
+      ]
+    }
+  },
+  {
+    "slug": "/basics/backend/what-is-backend",
+    "title": "什么是后端",
+    "description": "理解后端的概念、前后端协作方式，以及新手最值得学习的后端编程语言。",
+    "content": "## 后端的概念\n\n![backend](/docs-assets/59b5f4862a9630be.png)\n\n后端是用户看不见的应用“幕后引擎”，负责处理业务逻辑、数据存储、安全验证及资源调度。简单来说，后端是支撑前端运行的“大脑”和“数据库”，确保用户的请求能被正确处理并返回结果。\n\n* **前端**：关注用户界面与交互（浏览器、小程序中运行）。\n\n* **后端**：关注数据处理、数据存储、安全性和业务逻辑（服务器上运行）。\n\n* **协作关系**：前端通过API调用后端服务，后端返回JSON/XML格式数据供前端展示。\n\n## 后端的编程语言？\n\n后端的编程语言相比前端只有JavaScript来说要丰富很多，例如Python、Java、Golang、PHP、C#等。\n\n但是对于新手而言，特别是AI时代学习开发，那么我只推荐学习两个编程语言：JavaScript和Python。\n\n如果只推荐一个，那就一定是JavaScript。\n\n### JavaScript (Node.js)\n\n![backend](/docs-assets/3e6b7d6a6a9a2e4d.png)\n\n* **特点**：基于事件驱动的异步编程，适合高并发场景，可复用前端的JavaScript的工具。\n\n* **应用场景**：实时应用（聊天室）、API 服务、微服务。\n\n* **常用框架**：\n\n  * [Express.js](https://expressjs.com/)：轻量灵活，生态丰富。\n\n  * [NestJS](https://nestjs.com/)：企业级框架，支持 TypeScript 和模块化开发。\n\n  * [Koa.js](https://koajs.com/)：更现代的 Express 替代品。\n\n### Python\n\n![backend](/docs-assets/9179d6a5435bd0f7.png)\n\n* **特点**：语法简洁易读，适合快速开发，拥有丰富的库和框架。\n\n* **应用场景**：Web 开发、数据分析、人工智能、自动化脚本。\n\n* **常用框架**：\n\n  * [Django](https://www.djangoproject.com/)：全功能 Web 框架（适合中大型项目）。\n\n  * [Flask](https://flask.palletsprojects.com/en/stable/)：轻量级框架（适合小型项目或 API 开发）。\n\n  * [FastAPI](https://fastapi.tiangolo.com/)：高性能 API 框架（支持异步编程）。\n",
+    "_searchMeta": {
+      "cleanContent": "backend api json xml javascript python java golang php c ai javascript python javascript javascript node js backend javascript api express js nestjs typescript koa js express python backend web django web flask api fastapi api",
+      "headings": [
+        "后端的概念",
+        "后端的编程语言？"
+      ],
+      "keywords": [
+        "后端",
+        "前后端协作",
+        "编程语言",
+        "JavaScript",
+        "Node.js",
+        "Python",
+        "后端的概念",
+        "后端的编程语言？",
+        "前端",
+        "协作关系",
+        "特点",
+        "应用场景",
+        "常用框架"
       ]
     }
   },
