@@ -59,16 +59,6 @@ export const Documents: Paths[] = [
       {
         title: 'Git基础概念',
         href: '/git',
-        items: [
-          {
-            title: 'Git 命令实战',
-            href: '/cli',
-          },
-          {
-            title: 'Cursor 可视化操作 Git',
-            href: '/cursor',
-          },
-        ],
       },
       {
         title: 'AI时代下的前端核心概念',
